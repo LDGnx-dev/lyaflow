@@ -1,72 +1,348 @@
 ---
 import '../styles/global.css';
+import { VALID_LANGS } from '../locales/index';
+import AbyssalCanvas from '../components/AbyssalCanvas.astro';
 
 interface Props {
     titleMetaKey?: string;
     descriptionMetaKey?: string;
 }
 
-const { 
-    titleMetaKey = "landing.meta.title", 
-    descriptionMetaKey = "landing.meta.description" 
+const {
+    titleMetaKey = 'landing.meta.title',
+    descriptionMetaKey = 'landing.meta.description'
 } = Astro.props;
+
+const LANG_NAMES: Record<string, string> = {
+    es: 'Español',
+    en: 'English',
+    ja: '日本語',
+    fr: 'Français',
+    ru: 'Русский',
+    de: 'Deutsch',
+    zh: '中文'
+};
+
+const langList = VALID_LANGS.map((code) => ({
+    code,
+    short: code.toUpperCase(),
+    label: LANG_NAMES[code] ?? code.toUpperCase()
+}));
+
+const railItems = [
+    { id: 'inicio', num: '01', key: 'landing.rail.hero', fallback: 'Inicio' },
+    { id: 'ecosistema', num: '02', key: 'landing.rail.ecosystem', fallback: 'Ecosistema' },
+    { id: 'producto', num: '03', key: 'landing.rail.modules', fallback: 'Módulos' },
+    { id: 'arquitectura', num: '04', key: 'landing.rail.arch', fallback: 'Arquitectura' },
+    { id: 'contacto', num: '05', key: 'landing.rail.beta', fallback: 'Beta' }
+];
 ---
 
-<html lang="es">
+<html lang="es" data-theme="dark">
     <head>
         <meta charset="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" data-meta={descriptionMetaKey} content="Lyaflow POS" />
-        <title data-meta={titleMetaKey}>Lyaflow</title>
+        <meta name="description" data-meta={descriptionMetaKey} content="Lyaflow — Punto de venta offline-first y multi-sucursal" />
+        <title data-meta={titleMetaKey}>Lyaflow | Punto de Venta Offline-First</title>
+
+        <!-- Anti-parpadeo de tema/idioma antes del primer render -->
+        <script is:inline>
+            (() => {
+                try {
+                    const t = localStorage.getItem('lyaflow-theme');
+                    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+                    const l = localStorage.getItem('lyaflow-lang');
+                    if (l) document.documentElement.lang = l;
+                } catch {}
+            })();
+        </script>
     </head>
     <body>
-        <!-- Navbar con clases dinámicas por scroll -->
-        <header id="main-navbar" class="navbar navbar-hero">
+        <AbyssalCanvas />
+        <div class="bg-blueprint" aria-hidden="true"></div>
+
+        <!-- Controles flotantes del Hero (se ocultan al bajar de #inicio) -->
+        <div class="hero-floating-bar" aria-label="Controles rápidos">
+            <div class="container hero-floating-inner">
+                <a href="#inicio" class="brand">Lyaflow<span>.</span></a>
+
+                <div class="ui-controls hero-pill">
+                    <button type="button" class="theme-btn" data-theme-toggle aria-label="Cambiar tema">
+                        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                        </svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41-1.41" />
+                        </svg>
+                    </button>
+
+                    <div class="lang-switcher" data-lang-switcher>
+                        <button
+                            type="button"
+                            class="lang-trigger"
+                            data-lang-trigger
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="lang-menu-hero"
+                            aria-label="Cambiar idioma (ES)"
+                        >
+                            <span data-lang-current>ES</span>
+                            <svg class="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="lang-menu" id="lang-menu-hero" role="listbox" aria-label="Idioma">
+                            <div class="lang-grid">
+                                {langList.map((lang) => (
+                                    <button
+                                        type="button"
+                                        role="option"
+                                        class={`lang-option ${lang.code === 'es' ? 'is-active' : ''}`}
+                                        data-lang-option={lang.code}
+                                        aria-selected={lang.code === 'es' ? 'true' : 'false'}
+                                    >
+                                        <span class="lang-opt-code">{lang.short}</span>
+                                        <span class="lang-opt-name">{lang.label}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navbar completo (aparece al salir del Hero) -->
+        <header id="main-navbar" class="navbar">
             <div class="container nav-content">
                 <a href="#inicio" class="brand">Lyaflow<span>.</span></a>
-                <nav class="nav-links">
-                    <a href="#producto" data-meta="landing.nav.features">Features</a>
-                    <a href="#contacto" data-meta="landing.nav.contact">Contact</a>
-                    <a href="#login" class="btn-secondary" data-meta="landing.nav.login">Sign In</a>
-                </nav>
+
+                <div class="nav-right">
+                    <nav id="nav-menu" class="nav-links" aria-label="Navegación principal">
+                        <a href="#ecosistema" data-meta="landing.nav.ecosystem">Ecosistema</a>
+                        <a href="#producto" data-meta="landing.nav.features">Módulos</a>
+                        <a href="#arquitectura" data-meta="landing.nav.architecture">Arquitectura</a>
+                        <a href="#contacto" data-meta="landing.nav.contact">Contacto</a>
+                        <a href="https://retail.lyaflow.com" class="btn-secondary btn-nav" data-meta="landing.nav.login">Iniciar sesión</a>
+
+                        <div class="nav-mobile-lang">
+                            <div class="lang-switcher" data-lang-switcher>
+                                <button
+                                    type="button"
+                                    class="lang-trigger"
+                                    data-lang-trigger
+                                    aria-haspopup="listbox"
+                                    aria-expanded="false"
+                                    aria-controls="lang-menu-mobile"
+                                    aria-label="Cambiar idioma (ES)"
+                                >
+                                    <span data-lang-current>ES</span>
+                                    <svg class="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M6 9l6 6 6-6" />
+                                    </svg>
+                                </button>
+                                <div class="lang-menu" id="lang-menu-mobile" role="listbox" aria-label="Idioma">
+                                    <div class="lang-grid">
+                                        {langList.map((lang) => (
+                                            <button
+                                                type="button"
+                                                role="option"
+                                                class={`lang-option ${lang.code === 'es' ? 'is-active' : ''}`}
+                                                data-lang-option={lang.code}
+                                                aria-selected={lang.code === 'es' ? 'true' : 'false'}
+                                            >
+                                                <span class="lang-opt-code">{lang.short}</span>
+                                                <span class="lang-opt-name">{lang.label}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div class="ui-controls">
+                        <div class="lang-switcher nav-desktop-lang" data-lang-switcher>
+                            <button
+                                type="button"
+                                class="lang-trigger"
+                                data-lang-trigger
+                                aria-haspopup="listbox"
+                                aria-expanded="false"
+                                aria-controls="lang-menu-desktop"
+                                aria-label="Cambiar idioma (ES)"
+                            >
+                                <span data-lang-current>ES</span>
+                                <svg class="lang-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
+                            <div class="lang-menu" id="lang-menu-desktop" role="listbox" aria-label="Idioma">
+                                <div class="lang-grid">
+                                    {langList.map((lang) => (
+                                        <button
+                                            type="button"
+                                            role="option"
+                                            class={`lang-option ${lang.code === 'es' ? 'is-active' : ''}`}
+                                            data-lang-option={lang.code}
+                                            aria-selected={lang.code === 'es' ? 'true' : 'false'}
+                                        >
+                                            <span class="lang-opt-code">{lang.short}</span>
+                                            <span class="lang-opt-name">{lang.label}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="theme-btn" data-theme-toggle aria-label="Cambiar tema">
+                            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                            </svg>
+                            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4" />
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41-1.41" />
+                            </svg>
+                        </button>
+
+                        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </header>
 
-        <main class="snap-container">
+        <!-- Riel vertical numerado (escritorio) -->
+        <aside class="section-rail" aria-label="Secciones">
+            {railItems.map((item, i) => (
+                <button
+                    type="button"
+                    class={`rail-item ${i === 0 ? 'is-active' : ''}`}
+                    data-rail-target={`#${item.id}`}
+                >
+                    <span class="rail-num">{item.num}</span>
+                    <span class="rail-line"></span>
+                    <span class="rail-label" data-meta={item.key}>{item.fallback}</span>
+                </button>
+            ))}
+        </aside>
+
+        <main class="page-main" id="page-main">
             <slot />
         </main>
 
-        <footer>
-            <div class="container footer-content">
-                <p>
-                    &copy; {new Date().getFullYear()} Lyaflow. 
-                    <span data-meta="landing.footer.rights">All rights reserved.</span>
-                </p>
-            </div>
-        </footer>
+        <script>
+            import { initAppStore, closeAllLangMenus } from '../stores/appStore';
 
-        <script is:inline>
             document.addEventListener('DOMContentLoaded', () => {
-                const navbar = document.getElementById('main-navbar');
-                const heroSection = document.getElementById('inicio');
+                initAppStore();
 
-                if (!navbar || !heroSection) return;
+                const main = document.getElementById('page-main');
+                const hero = document.getElementById('inicio');
+                const toggle = document.getElementById('nav-toggle');
+                const menu = document.getElementById('nav-menu');
+                const railBtns = [...document.querySelectorAll<HTMLButtonElement>('.rail-item')];
+                const sections = railBtns
+                    .map((btn) => btn.getAttribute('data-rail-target'))
+                    .map((sel) => (sel ? document.querySelector(sel) : null))
+                    .filter((el): el is Element => Boolean(el));
 
-                // Detecta cuando se sale del primer Hero para transformar el Navbar
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            navbar.classList.add('navbar-hero');
-                            navbar.classList.remove('navbar-scrolled');
-                        } else {
-                            navbar.classList.remove('navbar-hero');
-                            navbar.classList.add('navbar-scrolled');
-                        }
+                // 1. Handoff Hero <-> Navbar completo (cierra popovers de idioma al cambiar)
+                if (hero) {
+                    const heroObserver = new IntersectionObserver(
+                        (entries) => {
+                            entries.forEach((entry) => {
+                                const isPast = !entry.isIntersecting;
+                                if (document.body.classList.contains('past-hero') !== isPast) {
+                                    closeAllLangMenus();
+                                }
+                                document.body.classList.toggle('past-hero', isPast);
+                            });
+                        },
+                        { threshold: 0.3 }
+                    );
+                    heroObserver.observe(hero);
+                }
+
+                // 2. Riel numerado activo según slide visible
+                if (sections.length) {
+                    const railObserver = new IntersectionObserver(
+                        (entries) => {
+                            entries.forEach((entry) => {
+                                if (!entry.isIntersecting) return;
+                                const id = `#${entry.target.id}`;
+                                railBtns.forEach((btn) => {
+                                    btn.classList.toggle('is-active', btn.getAttribute('data-rail-target') === id);
+                                });
+                            });
+                        },
+                        { threshold: 0.45 }
+                    );
+                    sections.forEach((sec) => railObserver.observe(sec));
+                }
+
+                // 3. Menú móvil
+                const closeMenu = () => {
+                    closeAllLangMenus();
+                    menu?.classList.remove('is-open');
+                    toggle?.classList.remove('is-open');
+                    toggle?.setAttribute('aria-expanded', 'false');
+                };
+
+                toggle?.addEventListener('click', () => {
+                    const open = menu?.classList.toggle('is-open') ?? false;
+                    if (!open) closeAllLangMenus();
+                    toggle.classList.toggle('is-open', open);
+                    toggle.setAttribute('aria-expanded', String(open));
+                });
+
+                // 4. Transición blur out -> salto instantáneo -> blur in
+                let jumpTimer: number | undefined;
+                const blurJump = (selector: string) => {
+                    const target = document.querySelector(selector);
+                    if (!target || !main) return;
+                    closeMenu();
+
+                    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (prefersReduced) {
+                        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+                        history.pushState(null, '', selector);
+                        return;
+                    }
+
+                    window.clearTimeout(jumpTimer);
+                    main.classList.add('is-blurring');
+
+                    jumpTimer = window.setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+                        history.pushState(null, '', selector);
+                        requestAnimationFrame(() => {
+                            main.classList.remove('is-blurring');
+                        });
+                    }, 185);
+                };
+
+                document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+                    link.addEventListener('click', (e) => {
+                        const href = link.getAttribute('href');
+                        if (!href || href === '#') return;
+                        if (!document.querySelector(href)) return;
+                        e.preventDefault();
+                        blurJump(href);
                     });
-                }, { threshold: 0.4 });
+                });
 
-                observer.observe(heroSection);
+                railBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.getAttribute('data-rail-target');
+                        if (target) blurJump(target);
+                    });
+                });
             });
         </script>
     </body>

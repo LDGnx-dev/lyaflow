@@ -1,0 +1,326 @@
+---
+import SuiteLogo from './SuiteLogo.astro';
+
+const units: {
+    id: 'retail' | 'hub' | 'cedis';
+    sub: string;
+    titleKey: string;
+    title: string;
+    descKey: string;
+    desc: string;
+    statusKey: string;
+    status: string;
+    orb: 'purple' | 'cyan';
+}[] = [
+    {
+        id: 'retail',
+        sub: 'retail.lyaflow.com',
+        titleKey: 'landing.ecosystem.retail.title',
+        title: 'Retail POS',
+        descKey: 'landing.ecosystem.retail.desc',
+        desc: 'Cobros en milisegundos con atajos de teclado, tickets de 80mm e IndexedDB local sin depender de internet.',
+        statusKey: 'landing.ecosystem.statusBeta',
+        status: 'En Beta',
+        orb: 'purple'
+    },
+    {
+        id: 'hub',
+        sub: 'hub.lyaflow.com',
+        titleKey: 'landing.ecosystem.hub.title',
+        title: 'Lyaflow Hub',
+        descKey: 'landing.ecosystem.hub.desc',
+        desc: 'Control gerencial multi-sucursal, cortes consolidados, márgenes por turno y permisos por usuario.',
+        statusKey: 'landing.ecosystem.statusRoadmap',
+        status: 'Arquitectura',
+        orb: 'cyan'
+    },
+    {
+        id: 'cedis',
+        sub: 'cedis.lyaflow.com',
+        titleKey: 'landing.ecosystem.cedis.title',
+        title: 'CEDIS',
+        descKey: 'landing.ecosystem.cedis.desc',
+        desc: 'Gestión central de almacén, alertas de stock crítico y traspasos trazables hacia cada tienda.',
+        statusKey: 'landing.ecosystem.statusRoadmap',
+        status: 'Arquitectura',
+        orb: 'purple'
+    }
+];
+---
+
+<section id="ecosistema" class="section-slide ecosystem-section">
+    <div class="container">
+        <div class="eco-header">
+            <div class="eco-heading">
+                <span class="badge" data-meta="landing.ecosystem.badge">Ecosistema</span>
+                <h2 data-meta="landing.ecosystem.title">Un mismo núcleo para toda tu operación</h2>
+                <p data-meta="landing.ecosystem.subtitle">
+                    Comienza por la caja y escala hacia control gerencial y almacén central cuando lo necesites.
+                </p>
+            </div>
+
+            <div class="eco-ctas">
+                <a href="#producto" class="btn-primary" data-meta="landing.hero.cta.primary">
+                    Explorar módulos
+                </a>
+                <a href="#contacto" class="btn-secondary" data-meta="landing.hero.cta.secondary">
+                    Solicitar beta
+                </a>
+            </div>
+        </div>
+
+        <div class="eco-grid">
+            {units.map((unit) => (
+                <a
+                    href="#producto"
+                    class={`eco-card orb-${unit.orb}`}
+                    data-select-suite={unit.id}
+                >
+                    <div class="eco-visual" aria-hidden="true">
+                        <div class="eco-orb"></div>
+                        <div class="eco-icon-box">
+                            <SuiteLogo suite={unit.id} size={32} />
+                        </div>
+                        <span class="eco-sub">{unit.sub}</span>
+                    </div>
+
+                    <div class="eco-body">
+                        <div class="eco-title-row">
+                            <h3 data-meta={unit.titleKey}>{unit.title}</h3>
+                            <span class={`eco-status ${unit.orb}`} data-meta={unit.statusKey}>{unit.status}</span>
+                        </div>
+                        <p data-meta={unit.descKey}>{unit.desc}</p>
+                        <span class="eco-link">
+                            <span data-meta="landing.ecosystem.explore">Explorar</span>
+                            <span aria-hidden="true">→</span>
+                        </span>
+                    </div>
+                </a>
+            ))}
+        </div>
+    </div>
+</section>
+
+<script>
+    import type { SuiteId } from '../stores/appStore';
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-select-suite]').forEach((card) => {
+        card.addEventListener('click', () => {
+            const suite = card.getAttribute('data-select-suite') as SuiteId | null;
+            if (!suite) return;
+            window.dispatchEvent(new CustomEvent('lyaflow:opensuite', { detail: { suite } }));
+        });
+    });
+</script>
+
+<style>
+    .ecosystem-section {
+        background: transparent;
+    }
+
+    .eco-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+    }
+
+    .eco-heading {
+        max-width: 560px;
+    }
+
+    .eco-heading h2 {
+        font-size: clamp(1.8rem, 3.4vw, 2.55rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.65rem;
+    }
+
+    .eco-heading p {
+        color: var(--text-muted);
+        font-size: clamp(0.96rem, 1.6vw, 1.05rem);
+    }
+
+    .eco-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .eco-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .eco-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .eco-card:hover,
+    .eco-card:focus-visible {
+        transform: translateY(-4px);
+        border-color: var(--border-accent);
+        box-shadow: var(--shadow-card);
+        outline: none;
+    }
+
+    .eco-card.orb-cyan:hover,
+    .eco-card.orb-cyan:focus-visible {
+        border-color: rgba(34, 211, 238, 0.5);
+    }
+
+    .eco-card:focus-visible {
+        box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-card);
+    }
+
+    .eco-visual {
+        position: relative;
+        height: 142px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .eco-orb {
+        position: absolute;
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(168, 85, 247, 0.34) 0%, transparent 70%);
+        filter: blur(8px);
+        pointer-events: none;
+        transition: transform 0.3s ease;
+    }
+
+    .orb-cyan .eco-orb {
+        background: radial-gradient(circle, rgba(34, 211, 238, 0.28) 0%, transparent 70%);
+    }
+
+    .eco-card:hover .eco-orb {
+        transform: scale(1.16);
+    }
+
+    .eco-icon-box {
+        position: relative;
+        z-index: 1;
+        width: 56px;
+        height: 56px;
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        background: var(--bg-glass);
+        border: 1px solid var(--border-accent);
+    }
+
+    .orb-cyan .eco-icon-box {
+        color: var(--cyan);
+        border-color: rgba(34, 211, 238, 0.38);
+    }
+
+    .eco-sub {
+        position: relative;
+        z-index: 1;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+    }
+
+    .eco-body {
+        padding: 1.4rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 0.65rem;
+    }
+
+    .eco-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .eco-title-row h3 {
+        font-size: 1.16rem;
+        letter-spacing: -0.01em;
+    }
+
+    .eco-status {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+    }
+
+    .eco-status.cyan {
+        background: var(--cyan-soft);
+        color: var(--cyan);
+    }
+
+    .eco-body p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        flex: 1;
+    }
+
+    .eco-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-top: 0.35rem;
+        transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .eco-card:hover .eco-link,
+    .eco-card:focus-visible .eco-link {
+        color: var(--accent);
+        gap: 0.6rem;
+    }
+
+    .eco-card.orb-cyan:hover .eco-link,
+    .eco-card.orb-cyan:focus-visible .eco-link {
+        color: var(--cyan);
+    }
+
+    @media (max-width: 900px) {
+        .eco-grid {
+            grid-template-columns: 1fr;
+        }
+        .eco-ctas {
+            width: 100%;
+        }
+        .eco-ctas .btn-primary,
+        .eco-ctas .btn-secondary {
+            flex: 1;
+            min-width: 140px;
+        }
+    }
+</style>

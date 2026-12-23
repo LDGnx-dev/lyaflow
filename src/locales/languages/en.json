@@ -2,36 +2,163 @@
   "landing": {
     "sloganVerb": "FLOWS",
     "meta": {
-      "title": "Lyaflow | Fast POS System",
-      "description": "Fast, intuitive, and modern point-of-sale system."
+      "title": "Lyaflow | Offline-First Point of Sale",
+      "description": "Fast, offline-first point of sale built to scale across one or multiple store branches."
+    },
+    "slogan": {
+      "lead": "Lya",
+      "trail": "with your business"
+    },
+    "rail": {
+      "hero": "Home",
+      "ecosystem": "Ecosystem",
+      "modules": "Modules",
+      "arch": "Architecture",
+      "beta": "Beta"
     },
     "nav": {
-      "features": "Features",
+      "ecosystem": "Ecosystem",
+      "features": "Modules",
+      "architecture": "Architecture",
       "contact": "Contact",
-      "login": "Sign In"
+      "login": "Sign in"
     },
     "hero": {
       "badge": "v1.0 Beta",
-      "subtitle": "Intuitive, ultra-fast point of sale designed to adapt to your daily business operations.",
+      "subtitle": "Point of sale that keeps running offline, fast at checkout, and ready to scale across one or many stores.",
+      "ring1Value": "Light",
+      "ring1": "Hardware",
+      "ring2": "Offline",
+      "ring3": "Checkout",
       "cta": {
-        "primary": "Try Demo",
-        "secondary": "Learn More"
+        "primary": "Explore modules",
+        "secondary": "Request beta"
       }
     },
-    "features": {
-      "title": "Engineered for your daily business pace",
-      "card1": {
-        "title": "Ultra Fast",
-        "desc": "Fluid UI interactions with zero delay during sales checkout."
+    "ecosystem": {
+      "badge": "Ecosystem",
+      "title": "One core powering your entire operation",
+      "subtitle": "Start at the register and expand into multi-branch management and central warehouse control.",
+      "statusBeta": "In Beta",
+      "statusRoadmap": "Architecture",
+      "explore": "Explore",
+      "retail": {
+        "title": "Retail POS",
+        "desc": "Millisecond checkouts with keyboard shortcuts, 80mm receipts, and local IndexedDB offline resilience."
       },
-      "card2": {
-        "title": "Smart Inventory",
-        "desc": "Clear stock monitoring and item cataloging organized effortlessly."
+      "hub": {
+        "title": "Lyaflow Hub",
+        "desc": "Multi-branch management, consolidated shift closures, margins, and user role permissions."
       },
-      "card3": {
-        "title": "Reliable",
-        "desc": "Offline-first architecture keeping operations active anytime."
+      "cedis": {
+        "title": "CEDIS",
+        "desc": "Central warehouse control, low-stock alerts, and traceable transfers to every store branch."
       }
+    },
+    "showcase": {
+      "title": "Explore every suite from the inside",
+      "modulesUnit": "modules",
+      "modulePrefix": "MODULE",
+      "sales": {
+        "title": "Sales & Fast Checkout",
+        "desc": "Millisecond checkouts with [F2] shortcuts, partial payments, and a local IndexedDB product catalog.",
+        "pills": { "p1": "F2 shortcuts", "p2": "Partial payments", "p3": "80mm receipt" }
+      },
+      "closure": {
+        "title": "Cash Register & Shift Closure",
+        "desc": "Real-time cash counts with automated reconciliation for cash, starting float, and cards.",
+        "pills": { "p1": "Z/X counts", "p2": "Cash & card", "p3": "Auto reconciliation" }
+      },
+      "history": {
+        "title": "History & Audit Log",
+        "desc": "Review issued receipts, cancellations, refunds, and shift margins ready to sync.",
+        "pills": { "p1": "Traceability", "p2": "Refunds", "p3": "MongoDB sync" }
+      },
+      "inventory": {
+        "title": "Inventory & Low Stock",
+        "desc": "Tagged catalog, multi-branch stock tracking, and alerts before items run out.",
+        "pills": { "p1": "Low stock", "p2": "Multi-branch", "p3": "Labels" }
+      },
+      "config": {
+        "title": "Branding & Lya Mascots",
+        "desc": "Store branding, receipt setup, and lightweight inline SVG variants of the Lya mascot.",
+        "pills": { "p1": "Inline SVG", "p2": "Branding", "p3": "Multi-language" }
+      },
+      "hub": {
+        "branches": {
+          "title": "Multi-Branch Dashboard",
+          "desc": "Consolidated view of active sales, sync status, and registers across every store.",
+          "pills": { "p1": "Real time", "p2": "Network status", "p3": "KPIs" }
+        },
+        "reports": {
+          "title": "Consolidated Closures & Margins",
+          "desc": "Compare shift closures, gross margins, and shrinkage in one management view.",
+          "pills": { "p1": "Z reports", "p2": "Margins", "p3": "Export" }
+        },
+        "roles": {
+          "title": "Roles & Staff Audit",
+          "desc": "Granular permission controls for refunds, voids, and register openings.",
+          "pills": { "p1": "RBAC", "p2": "Audit log", "p3": "Multi-tenant" }
+        }
+      },
+      "cedis": {
+        "stock": {
+          "title": "Central Warehouse",
+          "desc": "Supplier receiving, batch entries, and global availability before distributing.",
+          "pills": { "p1": "Batches", "p2": "Suppliers", "p3": "Stock levels" }
+        },
+        "alerts": {
+          "title": "Low-Stock Alerts",
+          "desc": "Early depletion detection per branch so you can restock without slowing sales.",
+          "pills": { "p1": "Minimums", "p2": "Priority", "p3": "Notifications" }
+        },
+        "transfers": {
+          "title": "Traceable Transfers",
+          "desc": "Shipment orders between warehouse and stores with receipt confirmation and unique folio.",
+          "pills": { "p1": "Folios", "p2": "In transit", "p3": "Reconciliation" }
+        }
+      }
+    },
+    "arch": {
+      "badge": "Reliability & Speed",
+      "title": "Built to keep sales moving",
+      "subtitle": "Runs light on modest hardware and keeps ringing up sales even if your store loses internet.",
+      "m1": {
+        "num": "Light",
+        "title": "Modest hardware",
+        "desc": "Runs smoothly on basic checkout computers without expensive upgrades or slowing down memory."
+      },
+      "m2": {
+        "title": "Sell offline",
+        "desc": "Ring up sales and issue receipts even when Wi‑Fi drops; everything stays safe on the register."
+      },
+      "m3": {
+        "title": "Instant checkout",
+        "desc": "Instant checkout response and snappy tab switches to keep lines moving at peak hours."
+      },
+      "n1Tag": "AT CHECKOUT",
+      "n1Title": "Saved locally",
+      "n1": "Sales stay safe even without signal",
+      "n2Tag": "ON RECONNECT",
+      "n2Title": "Automatic sync",
+      "n2": "Ordered with no duplicate charges",
+      "n3Tag": "IN THE CLOUD",
+      "n3Title": "Multi-branch backup",
+      "n3": "All your stores updated in one place"
+    },
+    "contact": {
+      "badge": "Beta Access",
+      "title": "Ready to make your business flow?",
+      "subtitle": "Get in touch to request early beta access or schedule a live walkthrough.",
+      "emailLabel": "Direct email",
+      "cta": "Send email",
+      "copy": "Copy",
+      "copied": "Copied",
+      "waHint": "Automated support",
+      "waActive": "Assistant online",
+      "waCta": "Open WhatsApp",
+      "soon": "Coming soon",
+      "backTop": "Back to top"
     },
     "footer": {
       "rights": "All rights reserved."

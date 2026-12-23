@@ -1,314 +1,1502 @@
 ---
-import ShowcaseHero from './ShowcaseHero.astro';
-import SalesScreen from './screens/SalesScreen.astro';
-import ClosureScreen from './screens/ClosureScreen.astro';
-import HistoryScreen from './screens/HistoryScreen.astro';
-import InventoryScreen from './screens/InventoryScreen.astro';
-import ConfigScreen from './screens/ConfigScreen.astro';
+import SuiteLogo from '../SuiteLogo.astro';
 
-const modules = [
-  { id: "sales", tag: "Módulo 01", title: "Panel de Ventas & Cobro Ágil", desc: "Cobros en milisegundos con atajos numéricos [F2], pagos parciales y catálogo rápido.", menu: "Ventas" },
-  { id: "clousure", tag: "Módulo 02", title: "Control & Cierre de Caja", desc: "Arqueos transparentes en tiempo real. Cuadre contable automatizado de efectivo y tarjetas.", menu: "Cierre" },
-  { id: "history", tag: "Módulo 03", title: "Histórico & Auditoría", desc: "Consulta de operaciones, tickets emitidos, cortes Z/X y registro de devoluciones.", menu: "Historial" },
-  { id: "inventory", tag: "Módulo 04", title: "Inventario & Stock Crítico", desc: "Catálogo con etiquetas, control de existencias y alertas de stock crítico.", menu: "Inventario" },
-  { id: "config", tag: "Módulo 05", title: "Identidad & Mascotas Lya", desc: "Personalización de marca con variantes vectoriales de la mascota Lya.", menu: "Configuración" }
+type SuiteKey = 'retail' | 'hub' | 'cedis';
+
+interface ModuleCard {
+    id: string;
+    num: string;
+    key: string;
+    title: string;
+    desc: string;
+    pills: [string, string, string];
+    accent: 'purple' | 'cyan';
+    icon: string;
+}
+
+interface WalletSuite {
+    key: SuiteKey;
+    name: string;
+    shortName: string;
+    domain: string;
+    accent: 'purple' | 'cyan';
+    cards: ModuleCard[];
+}
+
+const wallets: WalletSuite[] = [
+    {
+        key: 'retail',
+        name: 'Retail POS',
+        shortName: 'Retail',
+        domain: 'retail.lyaflow.com',
+        accent: 'purple',
+        cards: [
+            {
+                id: 'sales', num: '01', key: 'landing.showcase.sales',
+                title: 'Panel de Ventas & Cobro Ágil',
+                desc: 'Cobros en milisegundos con atajos de teclado [F2], pagos parciales y catálogo rápido guardado en IndexedDB.',
+                pills: ['Atajos F2', 'Pagos parciales', 'Ticket 80mm'],
+                accent: 'purple',
+                icon: 'M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z'
+            },
+            {
+                id: 'closure', num: '02', key: 'landing.showcase.closure',
+                title: 'Control & Cierre de Caja',
+                desc: 'Arqueos transparentes en tiempo real con cuadre automatizado de efectivo, fondo inicial y tarjetas.',
+                pills: ['Arqueos Z/X', 'Efectivo & Tarjeta', 'Cuadre automático'],
+                accent: 'cyan',
+                icon: 'M9 14l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z'
+            },
+            {
+                id: 'history', num: '03', key: 'landing.showcase.history',
+                title: 'Histórico & Auditoría',
+                desc: 'Consulta tickets emitidos, cancelaciones, devoluciones y márgenes por turno listos para sincronizar.',
+                pills: ['Trazabilidad', 'Devoluciones', 'Sync MongoDB'],
+                accent: 'purple',
+                icon: 'M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z'
+            },
+            {
+                id: 'inventory', num: '04', key: 'landing.showcase.inventory',
+                title: 'Inventario & Stock Crítico',
+                desc: 'Catálogo con etiquetas, control de existencias multi-sucursal y alertas antes de quedarte sin producto.',
+                pills: ['Stock crítico', 'Multi-sucursal', 'Etiquetas'],
+                accent: 'cyan',
+                icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'
+            },
+            {
+                id: 'config', num: '05', key: 'landing.showcase.config',
+                title: 'Identidad & Mascotas Lya',
+                desc: 'Personalización de marca, tickets y variantes vectoriales ligeras de la mascota Lya.',
+                pills: ['SVG inline', 'Branding', 'Multi-idioma'],
+                accent: 'purple',
+                icon: 'M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110 4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4'
+            }
+        ]
+    },
+    {
+        key: 'hub',
+        name: 'Lyaflow Hub',
+        shortName: 'Hub',
+        domain: 'hub.lyaflow.com',
+        accent: 'cyan',
+        cards: [
+            {
+                id: 'hub-branches', num: '01', key: 'landing.showcase.hub.branches',
+                title: 'Panel Multi-Sucursal',
+                desc: 'Visibilidad consolidada de ventas activas, estado de sincronización y cajas por tienda.',
+                pills: ['Tiempo real', 'Estado de red', 'KPIs'],
+                accent: 'cyan',
+                icon: 'M3 3h7v7H3zM14 3h7v4h-7zM14 10h7v11h-7zM3 13h7v8H3z'
+            },
+            {
+                id: 'hub-reports', num: '02', key: 'landing.showcase.hub.reports',
+                title: 'Cortes Consolidados & Márgenes',
+                desc: 'Comparativo de cierres por turno, utilidades brutas y mermas en una sola vista gerencial.',
+                pills: ['Cortes Z', 'Márgenes', 'Exportación'],
+                accent: 'purple',
+                icon: 'M4 19h16M7 16V9m5 7V5m5 11v-4'
+            },
+            {
+                id: 'hub-roles', num: '03', key: 'landing.showcase.hub.roles',
+                title: 'Roles & Auditoría de Personal',
+                desc: 'Control granular de autorizaciones para devoluciones, anulaciones y aperturas de caja.',
+                pills: ['RBAC', 'Bitácora', 'Multi-tenant'],
+                accent: 'cyan',
+                icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0'
+            }
+        ]
+    },
+    {
+        key: 'cedis',
+        name: 'CEDIS',
+        shortName: 'CEDIS',
+        domain: 'cedis.lyaflow.com',
+        accent: 'purple',
+        cards: [
+            {
+                id: 'cedis-stock', num: '01', key: 'landing.showcase.cedis.stock',
+                title: 'Almacén Central',
+                desc: 'Recepción de proveedores, entradas por lote y disponibilidad global antes de distribuir.',
+                pills: ['Lotes', 'Proveedores', 'Existencias'],
+                accent: 'purple',
+                icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'
+            },
+            {
+                id: 'cedis-alerts', num: '02', key: 'landing.showcase.cedis.alerts',
+                title: 'Alertas de Stock Crítico',
+                desc: 'Detección anticipada de agotamiento por sucursal para reabastecer sin frenar ventas.',
+                pills: ['Mínimos', 'Prioridad', 'Notificaciones'],
+                accent: 'cyan',
+                icon: 'M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z'
+            },
+            {
+                id: 'cedis-transfers', num: '03', key: 'landing.showcase.cedis.transfers',
+                title: 'Traspasos Trazables',
+                desc: 'Órdenes de envío entre almacén y tiendas con confirmación de recepción y folio único.',
+                pills: ['Folios', 'En tránsito', 'Conciliación'],
+                accent: 'purple',
+                icon: 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4'
+            }
+        ]
+    }
 ];
 ---
 
-<section id="producto" class="showcase-wrapper">
-  <!-- Slide 1: Hero de Presentación de Producto (100vh) -->
-  <ShowcaseHero />
-
-  <!-- Pista de Scroll de los 5 Módulos -->
-  <div class="deck-scroll-track">
-    
-    <!-- Viewport Sticky que permanece fijo en pantalla durante el scroll -->
-    <div class="deck-sticky-viewport">
-      <div class="container deck-grid">
-        
-        <!-- Lateral Izquierdo: Información Descriptiva Dinámica -->
-        <div class="info-side">
-          {modules.map((item, index) => (
-            <div class={`info-block ${index === 0 ? 'active' : ''}`} data-index={index}>
-              <span class="module-tag">{item.tag}</span>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-              <div class="chips-row">
-                <span class="chip">⚡ &lt;14KB Core</span>
-                <span class="chip">🌐 Offline-First</span>
-                <span class="chip">🖨️ Ticket 80mm</span>
-              </div>
-            </div>
-          ))}
+<section id="producto" class="section-slide showcase-section">
+    <div class="container showcase-container">
+        <div class="showcase-head">
+            <span class="badge" id="showcase-badge">Retail POS · 5 módulos</span>
+            <h2 data-meta="landing.showcase.title">Explora cada suite por dentro</h2>
         </div>
 
-        <!-- Lateral Derecho: Ventana POS en Perspectiva 3D con Pila de Capas -->
-        <div class="stage-3d">
-          <div class="tilted-window">
-            <div class="window-bar">
-              <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-              <div class="window-title"><span class="icon">🪼</span> <span id="active-tab-label">Panel de Ventas | Lyaflow</span></div>
-            </div>
+        <div class="wallet-stage-grid" id="wallet-stage" data-phase="idle" data-dir="next" data-active-suite="retail">
+            <button
+                type="button"
+                class="wallet-side-btn side-prev accent-purple"
+                id="wallet-prev-btn"
+                aria-label="CEDIS · 3 módulos"
+            >
+                <span class="side-glow" aria-hidden="true"></span>
+                <span class="side-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </span>
+                <span class="morph-slot side-logo-wrap" id="prev-morph-slot" aria-hidden="true">
+                    {wallets.map((w) => (
+                        <span
+                            class="morph-layer"
+                            data-morph-group="prev"
+                            data-for={w.key}
+                            data-state={w.key === 'cedis' ? 'active' : 'idle'}
+                        >
+                            <SuiteLogo suite={w.key} size={34} />
+                        </span>
+                    ))}
+                </span>
+                <span class="side-label-stack" id="prev-label-stack">
+                    <span class="side-name" id="wallet-prev-name">CEDIS</span>
+                    <span class="side-count" id="wallet-prev-count">3 módulos</span>
+                </span>
+            </button>
 
-            <div class="pos-app-body">
-              <aside class="pos-sidebar">
-                <div class="brand">🪼 Lyaflow</div>
-                <nav class="sidebar-menu">
-                  {modules.map((item, index) => (
-                    <div 
-                      class={`menu-item ${index === 0 ? 'active' : ''}`} 
-                      data-menu={item.menu}
-                      data-target-index={index}
-                    >
-                      {item.menu === "Ventas" && "🛍️"}
-                      {item.menu === "Cierre" && "🧾"}
-                      {item.menu === "Historial" && "🕒"}
-                      {item.menu === "Inventario" && "📦"}
-                      {item.menu === "Configuración" && "⚙️"}
-                      {" " + item.menu}
+            <div class="wallet-assembly" id="wallet-assembly">
+                <div class="deck-clip">
+                    <div class="deck-viewport-wrap" id="deck-viewport-wrap">
+                        {wallets.map((w) => (
+                            <div class={`deck-viewport accent-${w.accent}`} data-deck={w.key} hidden={w.key !== 'retail'}>
+                                {w.cards.map((card, i) => (
+                                    <article
+                                        class={`deck-card accent-${card.accent}`}
+                                        data-card-idx={i}
+                                        data-pos={i === 0 ? 'center' : i === 1 ? 'next' : i === w.cards.length - 1 ? 'prev' : 'far-next'}
+                                    >
+                                        <div class="deck-card-top">
+                                            <span class="deck-tag">
+                                                <span data-meta="landing.showcase.modulePrefix">MÓDULO</span> {card.num} · {w.shortName.toUpperCase()}
+                                            </span>
+                                            <span class="deck-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d={card.icon} />
+                                                </svg>
+                                            </span>
+                                        </div>
+
+                                        <div class="deck-card-body">
+                                            <h3 data-meta={`${card.key}.title`}>{card.title}</h3>
+                                            <p data-meta={`${card.key}.desc`}>{card.desc}</p>
+                                        </div>
+
+                                        <div class="deck-pills">
+                                            {card.pills.map((pill, j) => (
+                                                <span data-meta={`${card.key}.pills.p${j + 1}`}>{pill}</span>
+                                            ))}
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+                        ))}
                     </div>
-                  ))}
-                </nav>
-              </aside>
-
-              <div class="pos-viewport">
-                <header class="pos-topbar">
-                  <span class="status"><span class="online-dot"></span> Cliente 2ND</span>
-                  <span class="user">🌐 ES MX <small class="avatar">NA</small></span>
-                </header>
-
-                <div class="stack-3d-layers">
-                  <div class="pos-layer active" data-layer="0"><SalesScreen /></div>
-                  <div class="pos-layer" data-layer="1"><ClosureScreen /></div>
-                  <div class="pos-layer" data-layer="2"><HistoryScreen /></div>
-                  <div class="pos-layer" data-layer="3"><InventoryScreen /></div>
-                  <div class="pos-layer" data-layer="4"><ConfigScreen /></div>
                 </div>
-              </div>
+
+                <div class="wallet-dock accent-purple" id="wallet-dock">
+                    <div class="dock-glow" aria-hidden="true"></div>
+
+                    <div class="dock-left">
+                        <span class="morph-slot dock-logo-box" id="dock-morph-slot" aria-hidden="true">
+                            {wallets.map((w) => (
+                                <span
+                                    class="morph-layer"
+                                    data-morph-group="dock"
+                                    data-for={w.key}
+                                    data-state={w.key === 'retail' ? 'active' : 'idle'}
+                                >
+                                    <SuiteLogo suite={w.key} size={25} />
+                                </span>
+                            ))}
+                        </span>
+
+                        <div class="dock-meta-wrap">
+                            {wallets.map((w) => (
+                                <div class="dock-meta" data-dock-id={w.key} hidden={w.key !== 'retail'}>
+                                    <strong>{w.name}</strong>
+                                    <span>{w.domain}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="dock-center">
+                        {wallets.map((w) => (
+                            <div class="dock-dots" data-dock-dots={w.key} hidden={w.key !== 'retail'}>
+                                {w.cards.map((_, i) => (
+                                    <button
+                                        type="button"
+                                        class={i === 0 ? 'is-active' : ''}
+                                        data-dot-suite={w.key}
+                                        data-dot-idx={i}
+                                        aria-label={`${w.shortName} ${i + 1} / ${w.cards.length}`}
+                                    ></button>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+
+                    <span class="dock-counter" id="dock-counter">01 / 05</span>
+                </div>
             </div>
-          </div>
+
+            <button
+                type="button"
+                class="wallet-side-btn side-next accent-cyan"
+                id="wallet-next-btn"
+                aria-label="Lyaflow Hub · 3 módulos"
+            >
+                <span class="side-glow" aria-hidden="true"></span>
+                <span class="side-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </span>
+                <span class="morph-slot side-logo-wrap" id="next-morph-slot" aria-hidden="true">
+                    {wallets.map((w) => (
+                        <span
+                            class="morph-layer"
+                            data-morph-group="next"
+                            data-for={w.key}
+                            data-state={w.key === 'hub' ? 'active' : 'idle'}
+                        >
+                            <SuiteLogo suite={w.key} size={34} />
+                        </span>
+                    ))}
+                </span>
+                <span class="side-label-stack" id="next-label-stack">
+                    <span class="side-name" id="wallet-next-name">Hub</span>
+                    <span class="side-count" id="wallet-next-count">3 módulos</span>
+                </span>
+            </button>
         </div>
-
-      </div>
     </div>
-
-    <!-- Pasos Físicos de Scroll Snap (Coinciden exactamente con .snap-container) -->
-    <div class="snap-steps-flow">
-      {modules.map((_, index) => (
-        <div class="snap-step section-slide" data-step={index}></div>
-      ))}
-    </div>
-
-  </div>
 </section>
 
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
-    const mainSnapContainer = document.querySelector('.snap-container');
-    const snapSteps = document.querySelectorAll('.snap-step');
-    const layers = document.querySelectorAll('.pos-layer');
-    const infoBlocks = document.querySelectorAll('.info-block');
-    const menuItems = document.querySelectorAll('.sidebar-menu .menu-item');
-    const tabLabel = document.getElementById('active-tab-label');
+<script>
+    import { selectedSuiteStore, langStore, resolveTranslation, type SuiteId } from '../../stores/appStore';
 
-    if (!snapSteps.length || !layers.length) return;
-
-    const titles = [
-      "Panel de Ventas | Lyaflow",
-      "Control y Cierre de Caja | Lyaflow",
-      "Histórico y Registros | Lyaflow",
-      "Inventario y Stock | Lyaflow",
-      "Configuración del Sistema | Lyaflow"
-    ];
-    const menus = ["Ventas", "Cierre", "Historial", "Inventario", "Configuración"];
-
-    // Transición 3D con desenfoque de capas
-    const update3DStack = (activeIndex) => {
-      layers.forEach((layer, idx) => {
-        if (idx < activeIndex) {
-          layer.style.opacity = '0';
-          layer.style.transform = 'translateZ(120px) translateY(-25px)';
-          layer.style.filter = 'blur(10px)';
-          layer.style.pointerEvents = 'none';
-        } else if (idx === activeIndex) {
-          layer.style.opacity = '1';
-          layer.style.transform = 'translateZ(0) translateY(0)';
-          layer.style.filter = 'blur(0px)';
-          layer.style.pointerEvents = 'auto';
-        } else {
-          const depthOffset = (idx - activeIndex) * 50;
-          const yOffset = (idx - activeIndex) * 12;
-          layer.style.opacity = '0.35';
-          layer.style.transform = `translateZ(-${depthOffset}px) translateY(${yOffset}px)`;
-          layer.style.filter = 'blur(2px)';
-          layer.style.pointerEvents = 'none';
-        }
-      });
-
-      infoBlocks.forEach((block, idx) => block.classList.toggle('active', idx === activeIndex));
-      menuItems.forEach((item) => item.classList.toggle('active', item.getAttribute('data-menu') === menus[activeIndex]));
-      if (tabLabel) tabLabel.textContent = titles[activeIndex];
+    const ORDER: SuiteId[] = ['retail', 'hub', 'cedis'];
+    const AUTO_MS = 5600;
+    const META: Record<SuiteId, { name: string; short: string; count: number; accent: 'purple' | 'cyan' }> = {
+        retail: { name: 'Retail POS', short: 'Retail', count: 5, accent: 'purple' },
+        hub: { name: 'Lyaflow Hub', short: 'Hub', count: 3, accent: 'cyan' },
+        cedis: { name: 'CEDIS', short: 'CEDIS', count: 3, accent: 'purple' }
     };
 
-    // IntersectionObserver configurado con la raíz correcta (.snap-container de Layout.astro)
-    const observerOptions = {
-      root: mainSnapContainer || null,
-      threshold: 0.5
-    };
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+    const stage = $('wallet-stage');
+    const assembly = $('wallet-assembly');
+    const badge = $('showcase-badge');
+    const dock = $('wallet-dock');
+    const counter = $('dock-counter');
+    const prevBtn = $<HTMLButtonElement>('wallet-prev-btn');
+    const nextBtn = $<HTMLButtonElement>('wallet-next-btn');
+    const prevName = $('wallet-prev-name');
+    const nextName = $('wallet-next-name');
+    const prevCount = $('wallet-prev-count');
+    const nextCount = $('wallet-next-count');
+    const prevLabelStack = $('prev-label-stack');
+    const nextLabelStack = $('next-label-stack');
+    const prevSlot = $('prev-morph-slot');
+    const nextSlot = $('next-morph-slot');
+    const dockSlot = $('dock-morph-slot');
+    const decks = [...document.querySelectorAll<HTMLElement>('.deck-viewport')];
+    const dockIds = [...document.querySelectorAll<HTMLElement>('[data-dock-id]')];
+    const dockDotGroups = [...document.querySelectorAll<HTMLElement>('[data-dock-dots]')];
+    const prevLayers = [...document.querySelectorAll<HTMLElement>('[data-morph-group="prev"]')];
+    const nextLayers = [...document.querySelectorAll<HTMLElement>('[data-morph-group="next"]')];
+    const dockLayers = [...document.querySelectorAll<HTMLElement>('[data-morph-group="dock"]')];
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const index = parseInt(entry.target.getAttribute('data-step'), 10);
-          update3DStack(index);
+    if (
+        stage && assembly && badge && dock && counter &&
+        prevBtn && nextBtn && prevName && nextName &&
+        prevCount && nextCount && prevLabelStack && nextLabelStack &&
+        prevSlot && nextSlot && dockSlot && decks.length
+    ) {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const activeCards: Record<SuiteId, number> = { retail: 0, hub: 0, cedis: 0 };
+        let currentSuite: SuiteId = 'retail';
+        let currentLang = langStore.get();
+        let isSwitching = false;
+        let isHovering = false;
+        let isFocusInside = false;
+        let inView = false;
+        let autoRemaining = AUTO_MS;
+        let autoStartedAt = 0;
+        let tAuto = 0;
+        let t1 = 0, t2 = 0, t3 = 0, tMorph = 0, tMorphIn = 0, tLabel = 0;
+
+        // Fuente única de verdad para el tiempo de JS y la barra de progreso en CSS
+        stage.style.setProperty('--auto-ms', `${AUTO_MS}ms`);
+
+        const pad2 = (n: number) => String(n).padStart(2, '0');
+        const getUnit = () => resolveTranslation(currentLang, 'landing.showcase.modulesUnit') || 'módulos';
+        const getActiveDot = (suite: SuiteId) =>
+            document.querySelector<HTMLButtonElement>(`[data-dot-suite="${suite}"].is-active`);
+        const getNeighbors = (suite: SuiteId) => {
+            const idx = ORDER.indexOf(suite);
+            return {
+                prevSuite: ORDER[(idx - 1 + ORDER.length) % ORDER.length],
+                nextSuite: ORDER[(idx + 1) % ORDER.length]
+            };
+        };
+
+        const setAccentClass = (el: Element, accent: 'purple' | 'cyan') => {
+            el.classList.toggle('accent-purple', accent === 'purple');
+            el.classList.toggle('accent-cyan', accent === 'cyan');
+        };
+
+        const clearPhaseTimers = () => {
+            window.clearTimeout(t1);
+            window.clearTimeout(t2);
+            window.clearTimeout(t3);
+        };
+
+        const clearMorphTimers = () => {
+            window.clearTimeout(tMorphIn);
+            window.clearTimeout(tMorph);
+        };
+
+        const clearDotCounting = () => {
+            document.querySelectorAll<HTMLButtonElement>('[data-dot-idx].is-counting')
+                .forEach((d) => d.classList.remove('is-counting'));
+        };
+
+        const restartDotAnim = (suite: SuiteId) => {
+            clearDotCounting();
+            const dot = getActiveDot(suite);
+            if (!dot || prefersReduced) return;
+            void dot.offsetWidth;
+            dot.classList.add('is-counting');
+        };
+
+        const canAutoRun = () =>
+            !prefersReduced && inView && !document.hidden && !isHovering && !isFocusInside && !isSwitching;
+
+        const pauseAutoplay = (reset = false) => {
+            if (tAuto) {
+                window.clearTimeout(tAuto);
+                tAuto = 0;
+                if (!reset) {
+                    const elapsed = performance.now() - autoStartedAt;
+                    autoRemaining = Math.max(400, autoRemaining - elapsed);
+                }
+            }
+            if (reset) {
+                autoRemaining = AUTO_MS;
+                clearDotCounting();
+            }
+            stage.classList.add('is-autoplay-paused');
+        };
+
+        const resumeAutoplay = () => {
+            if (!canAutoRun() || tAuto) return;
+            const dot = getActiveDot(currentSuite);
+            if (autoRemaining === AUTO_MS || !dot?.classList.contains('is-counting')) {
+                restartDotAnim(currentSuite);
+            }
+            autoStartedAt = performance.now();
+            stage.classList.remove('is-autoplay-paused');
+            tAuto = window.setTimeout(() => {
+                tAuto = 0;
+                if (!canAutoRun()) return;
+                autoRemaining = AUTO_MS;
+                stepCard(currentSuite, 1, true);
+                resumeAutoplay();
+            }, autoRemaining);
+        };
+
+        const syncLangTexts = () => {
+            const unit = getUnit();
+            const info = META[currentSuite];
+            const { prevSuite, nextSuite } = getNeighbors(currentSuite);
+            const prevInfo = META[prevSuite];
+            const nextInfo = META[nextSuite];
+
+            badge.textContent = `${info.name} · ${info.count} ${unit}`;
+            prevCount.textContent = `${prevInfo.count} ${unit}`;
+            nextCount.textContent = `${nextInfo.count} ${unit}`;
+            prevBtn.setAttribute('aria-label', `${prevInfo.name} · ${prevInfo.count} ${unit}`);
+            nextBtn.setAttribute('aria-label', `${nextInfo.name} · ${nextInfo.count} ${unit}`);
+        };
+
+        const morphAllSlots = (
+            prevSuite: SuiteId,
+            nextSuite: SuiteId,
+            suite: SuiteId,
+            dir: 'next' | 'prev',
+            instant: boolean
+        ) => {
+            clearMorphTimers();
+            const groups = [
+                { slot: prevSlot, layers: prevLayers, key: prevSuite },
+                { slot: nextSlot, layers: nextLayers, key: nextSuite },
+                { slot: dockSlot, layers: dockLayers, key: suite }
+            ];
+
+            const toActivate: HTMLElement[] = [];
+            const mergingSlots: HTMLElement[] = [];
+
+            for (const { slot, layers, key } of groups) {
+                const incoming = layers.find((el) => el.dataset.for === key);
+                const outgoing = layers.find((el) => el.dataset.state === 'active');
+
+                if (instant || prefersReduced || !incoming || outgoing === incoming) {
+                    layers.forEach((el) => {
+                        el.dataset.state = el.dataset.for === key ? 'active' : 'idle';
+                    });
+                    slot.classList.remove('is-merging');
+                    continue;
+                }
+
+                slot.dataset.morphDir = dir;
+                slot.classList.remove('is-merging');
+                layers.forEach((el) => {
+                    if (el !== outgoing && el !== incoming) el.dataset.state = 'idle';
+                });
+                if (outgoing) outgoing.dataset.state = 'leaving';
+                incoming.dataset.state = 'entering';
+
+                toActivate.push(incoming);
+                mergingSlots.push(slot);
+            }
+
+            if (!toActivate.length) return;
+
+            void stage.offsetWidth;
+            mergingSlots.forEach((slot) => slot.classList.add('is-merging'));
+
+            tMorphIn = window.setTimeout(() => {
+                toActivate.forEach((el) => { el.dataset.state = 'active'; });
+            }, 80);
+
+            tMorph = window.setTimeout(() => {
+                groups.forEach(({ slot, layers, key }) => {
+                    layers.forEach((el) => {
+                        if (el.dataset.for !== key) el.dataset.state = 'idle';
+                    });
+                    slot.classList.remove('is-merging');
+                });
+            }, 650);
+        };
+
+        const updateSideControls = (suite: SuiteId, dir: 'next' | 'prev', instant: boolean) => {
+            const { prevSuite, nextSuite } = getNeighbors(suite);
+            const prevInfo = META[prevSuite];
+            const nextInfo = META[nextSuite];
+            const unit = getUnit();
+
+            setAccentClass(prevBtn, prevInfo.accent);
+            setAccentClass(nextBtn, nextInfo.accent);
+            prevBtn.setAttribute('aria-label', `${prevInfo.name} · ${prevInfo.count} ${unit}`);
+            nextBtn.setAttribute('aria-label', `${nextInfo.name} · ${nextInfo.count} ${unit}`);
+
+            morphAllSlots(prevSuite, nextSuite, suite, dir, instant);
+
+            const writeLabels = () => {
+                const u = getUnit();
+                prevName.textContent = prevInfo.short;
+                prevCount.textContent = `${prevInfo.count} ${u}`;
+                nextName.textContent = nextInfo.short;
+                nextCount.textContent = `${nextInfo.count} ${u}`;
+            };
+
+            if (instant || prefersReduced) {
+                writeLabels();
+                return;
+            }
+
+            prevLabelStack.classList.add('is-swapping');
+            nextLabelStack.classList.add('is-swapping');
+            window.clearTimeout(tLabel);
+            tLabel = window.setTimeout(() => {
+                writeLabels();
+                prevLabelStack.classList.remove('is-swapping');
+                nextLabelStack.classList.remove('is-swapping');
+            }, 210);
+        };
+
+        const updateDeckPositions = (suite: SuiteId) => {
+            const deck = decks.find((d) => d.dataset.deck === suite);
+            if (!deck) return;
+
+            const cards = [...deck.querySelectorAll<HTMLElement>('.deck-card')];
+            const total = cards.length;
+            const active = ((activeCards[suite] % total) + total) % total;
+            activeCards[suite] = active;
+
+            cards.forEach((card, i) => {
+                let diff = i - active;
+                if (diff > total / 2) diff -= total;
+                if (diff < -total / 2) diff += total;
+                card.dataset.pos =
+                    diff === 0 ? 'center' :
+                    diff === 1 ? 'next' :
+                    diff === -1 ? 'prev' :
+                    diff > 1 ? 'far-next' : 'far-prev';
+            });
+
+            document.querySelectorAll<HTMLButtonElement>(`[data-dot-suite="${suite}"]`).forEach((dot, i) => {
+                dot.classList.toggle('is-active', i === active);
+            });
+
+            if (suite === currentSuite) {
+                counter.textContent = `${pad2(active + 1)} / ${pad2(total)}`;
+            }
+        };
+
+        const renderSuiteContent = (suite: SuiteId) => {
+            currentSuite = suite;
+            const info = META[suite];
+            stage.dataset.activeSuite = suite;
+            badge.textContent = `${info.name} · ${info.count} ${getUnit()}`;
+            setAccentClass(dock, info.accent);
+            decks.forEach((d) => { d.hidden = d.dataset.deck !== suite; });
+            dockIds.forEach((el) => { el.hidden = el.dataset.dockId !== suite; });
+            dockDotGroups.forEach((el) => { el.hidden = el.dataset.dockDots !== suite; });
+            updateDeckPositions(suite);
+        };
+
+        const switchWallet = (targetSuite: SuiteId, dirHint?: 1 | -1) => {
+            if (isSwitching || targetSuite === currentSuite) return;
+
+            const curIdx = ORDER.indexOf(currentSuite);
+            const tgtIdx = ORDER.indexOf(targetSuite);
+            let dirNum: 1 | -1 = dirHint ?? (tgtIdx > curIdx ? 1 : -1);
+            if (!dirHint && curIdx === ORDER.length - 1 && tgtIdx === 0) dirNum = 1;
+            if (!dirHint && curIdx === 0 && tgtIdx === ORDER.length - 1) dirNum = -1;
+            const dir = dirNum > 0 ? 'next' : 'prev';
+
+            selectedSuiteStore.set(targetSuite);
+            pauseAutoplay(true);
+
+            if (prefersReduced) {
+                renderSuiteContent(targetSuite);
+                updateSideControls(targetSuite, dir, true);
+                return;
+            }
+
+            isSwitching = true;
+            clearPhaseTimers();
+            stage.dataset.auto = 'false';
+            stage.dataset.dir = dir;
+            updateSideControls(targetSuite, dir, false);
+            stage.dataset.phase = 'storing';
+
+            t1 = window.setTimeout(() => {
+                stage.dataset.phase = 'exiting';
+                t2 = window.setTimeout(() => {
+                    activeCards[targetSuite] = 0;
+                    renderSuiteContent(targetSuite);
+                    stage.dataset.phase = 'enter-prep';
+                    void stage.offsetWidth;
+                    stage.dataset.phase = 'opening';
+                    t3 = window.setTimeout(() => {
+                        stage.dataset.phase = 'idle';
+                        isSwitching = false;
+                        resumeAutoplay();
+                    }, 480);
+                }, 210);
+            }, 300);
+        };
+
+        const stepCard = (suite: SuiteId, delta: number, fromAuto = false) => {
+            stage.dataset.auto = fromAuto ? 'true' : 'false';
+            activeCards[suite] += delta;
+            updateDeckPositions(suite);
+            if (!fromAuto) {
+                pauseAutoplay(true);
+                resumeAutoplay();
+            }
+        };
+
+        prevBtn.addEventListener('click', () => switchWallet(getNeighbors(currentSuite).prevSuite, -1));
+        nextBtn.addEventListener('click', () => switchWallet(getNeighbors(currentSuite).nextSuite, 1));
+
+        document.querySelectorAll<HTMLButtonElement>('[data-dot-idx]').forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const suite = dot.dataset.dotSuite as SuiteId | undefined;
+                const idx = parseInt(dot.dataset.dotIdx || '0', 10);
+                if (!suite) return;
+                stage.dataset.auto = 'false';
+                activeCards[suite] = idx;
+                updateDeckPositions(suite);
+                pauseAutoplay(true);
+                resumeAutoplay();
+            });
+        });
+
+        decks.forEach((deck) => {
+            const suite = deck.dataset.deck as SuiteId | undefined;
+            if (!suite) return;
+
+            deck.querySelectorAll<HTMLElement>('.deck-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    if (card.dataset.pos === 'next') stepCard(suite, 1);
+                    else if (card.dataset.pos === 'prev') stepCard(suite, -1);
+                });
+            });
+
+            let startX = 0;
+            deck.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+            deck.addEventListener('touchend', (e) => {
+                const dx = startX - e.changedTouches[0].clientX;
+                if (Math.abs(dx) > 40) stepCard(suite, dx > 0 ? 1 : -1);
+            }, { passive: true });
+        });
+
+        // Pausa al pasar el cursor (solo mouse/pen) o enfocar con teclado
+        assembly.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch') return;
+            isHovering = true;
+            pauseAutoplay();
+        });
+
+        assembly.addEventListener('pointerleave', (e) => {
+            if (e.pointerType === 'touch') return;
+            isHovering = false;
+            resumeAutoplay();
+        });
+
+        assembly.addEventListener('focusin', () => {
+            isFocusInside = true;
+            pauseAutoplay();
+        });
+
+        assembly.addEventListener('focusout', (e) => {
+            if (assembly.contains(e.relatedTarget as Node | null)) return;
+            isFocusInside = false;
+            resumeAutoplay();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) pauseAutoplay();
+            else resumeAutoplay();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (isSwitching) return;
+            const rect = stage.getBoundingClientRect();
+            if (rect.top >= window.innerHeight || rect.bottom <= 0) return;
+            if (e.key === 'ArrowRight') stepCard(currentSuite, 1);
+            else if (e.key === 'ArrowLeft') stepCard(currentSuite, -1);
+        });
+
+        window.addEventListener('lyaflow:opensuite', (e) => {
+            const suite = (e as CustomEvent<{ suite: SuiteId }>).detail?.suite;
+            if (!suite) return;
+            if (suite === currentSuite) {
+                pauseAutoplay(true);
+                stage.dataset.auto = 'false';
+                activeCards[suite] = 0;
+                updateDeckPositions(suite);
+                if (!prefersReduced && !isSwitching) {
+                    isSwitching = true;
+                    clearPhaseTimers();
+                    stage.dataset.phase = 'storing';
+                    t1 = window.setTimeout(() => {
+                        stage.dataset.phase = 'opening';
+                        t3 = window.setTimeout(() => {
+                            stage.dataset.phase = 'idle';
+                            isSwitching = false;
+                            resumeAutoplay();
+                        }, 480);
+                    }, 300);
+                } else {
+                    resumeAutoplay();
+                }
+                return;
+            }
+            switchWallet(suite);
+        });
+
+        window.addEventListener('lyaflow:langchange', (e) => {
+            currentLang = (e as CustomEvent<{ lang: string }>).detail?.lang || langStore.get();
+            syncLangTexts();
+        });
+
+        const initSuite = selectedSuiteStore.get();
+        renderSuiteContent(initSuite);
+        updateSideControls(initSuite, 'next', true);
+        pauseAutoplay(true);
+
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+            const viewObserver = new IntersectionObserver(
+                (entries) => {
+                    inView = entries.some((entry) => entry.isIntersecting);
+                    if (inView) resumeAutoplay();
+                    else pauseAutoplay();
+                },
+                { threshold: 0.35 }
+            );
+            viewObserver.observe(stage);
         }
-      });
-    }, observerOptions);
-
-    snapSteps.forEach((step) => observer.observe(step));
-
-    // Navegación interactiva desde el menú lateral
-    menuItems.forEach((item) => {
-      item.addEventListener('click', () => {
-        const targetIdx = parseInt(item.getAttribute('data-target-index'), 10);
-        if (snapSteps[targetIdx]) {
-          snapSteps[targetIdx].scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-  });
+    }
 </script>
 
 <style>
-  .showcase-wrapper { 
-    width: 100%; 
-    position: relative;
-  }
+    .showcase-section {
+        --side-w: 156px;
+        --stage-gap: 2.35rem;
+        --deck-gap: 44px;
+        background: transparent;
+        overflow: hidden;
+        padding-top: calc(var(--nav-h) + 0.65rem);
+        padding-bottom: 1.5rem;
+    }
 
-  .deck-scroll-track {
-    position: relative;
-    width: 100%;
-  }
+    .showcase-container {
+        width: 100%;
+        max-width: min(1220px, 100%);
+    }
 
-  /* Vista Sticky fija centrada mientras se desplazan los snap-steps */
-  .deck-sticky-viewport {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    z-index: 2;
-    pointer-events: none;
-  }
+    .showcase-head {
+        text-align: center;
+        margin-bottom: 1.15rem;
+    }
 
-  /* Flujo de Anclajes de Scroll Snap en el DOM */
-  .snap-steps-flow {
-    position: relative;
-    z-index: 1;
-  }
+    .showcase-head h2 {
+        font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+    }
 
-  .snap-step {
-    height: 100vh;
-    width: 100%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    pointer-events: none;
-  }
+    .deck-viewport[hidden],
+    .dock-meta[hidden],
+    .dock-dots[hidden] {
+        display: none;
+    }
 
-  /* Superpone el primer paso exactamente sobre la vista sticky */
-  .snap-step:first-child {
-    margin-top: -100vh;
-  }
+    .wallet-stage-grid {
+        display: grid;
+        grid-template-columns: var(--side-w) minmax(0, 1fr) var(--side-w);
+        grid-template-areas: "prev center next";
+        align-items: center;
+        gap: var(--stage-gap);
+    }
 
-  .deck-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1.4fr;
-    gap: 3rem;
-    align-items: center;
-    width: 100%;
-  }
+    .wallet-assembly {
+        grid-area: center;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
 
-  .info-side { 
-    position: relative; 
-    height: 220px; 
-    pointer-events: auto;
-  }
+    .deck-clip {
+        position: relative;
+        z-index: 1;
+        height: calc(242px + var(--deck-gap));
+        overflow: hidden;
+        padding-top: 8px;
+        padding-bottom: var(--deck-gap);
+        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
 
-  .info-block {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    opacity: 0;
-    transform: translateY(15px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-    pointer-events: none;
-  }
+    .deck-viewport-wrap {
+        position: relative;
+        width: 100%;
+        height: 234px;
+        transform-origin: center bottom;
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
 
-  .info-block.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  .module-tag { color: var(--accent, #8b5cf6); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
-  .info-block h3 { font-size: 1.8rem; margin: 0.3rem 0 0.6rem; color: var(--text, #f3f4f6); }
-  .info-block p { color: var(--text-muted, #9ca3af); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; }
-  .chips-row { display: flex; gap: 0.4rem; }
-  .chip { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border, #232834); padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.7rem; color: var(--text-muted, #9ca3af); }
+    /* Solo crea capas de GPU mientras la wallet está en movimiento */
+    .wallet-stage-grid:not([data-phase="idle"]) .wallet-assembly,
+    .wallet-stage-grid:not([data-phase="idle"]) .deck-viewport-wrap,
+    .morph-slot.is-merging .morph-layer {
+        will-change: transform, opacity;
+    }
 
-  /* Escenario Ventana 3D */
-  .stage-3d { 
-    perspective: 1200px; 
-    pointer-events: auto;
-  }
+    .wallet-stage-grid[data-phase="storing"] .deck-viewport-wrap {
+        transform: translateY(108%) scale(0.8);
+        opacity: 0;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease 0.06s;
+    }
 
-  .tilted-window {
-    background: #0b1120;
-    border: 1px solid var(--border, #232834);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: -20px 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(139, 92, 246, 0.15);
-    transform: rotateX(12deg) rotateY(-10deg) rotateZ(2deg);
-    transition: transform 0.5s ease;
-    transform-style: preserve-3d;
-  }
+    .wallet-stage-grid[data-phase="exiting"][data-dir="next"] .wallet-assembly,
+    .wallet-stage-grid[data-phase="enter-prep"][data-dir="prev"] .wallet-assembly {
+        transform: translateX(-54px) scale(0.95);
+        opacity: 0;
+    }
 
-  .window-bar { background: #070a14; padding: 0.5rem 0.8rem; display: flex; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-  .dots { display: flex; gap: 0.35rem; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .dot.red { background: #ef4444; } .dot.yellow { background: #f59e0b; } .dot.green { background: #10b981; }
-  .window-title { margin-left: auto; font-size: 0.68rem; color: #94a3b8; }
+    .wallet-stage-grid[data-phase="exiting"][data-dir="prev"] .wallet-assembly,
+    .wallet-stage-grid[data-phase="enter-prep"][data-dir="next"] .wallet-assembly {
+        transform: translateX(54px) scale(0.95);
+        opacity: 0;
+    }
 
-  .pos-app-body { display: grid; grid-template-columns: 140px 1fr; height: 370px; background: #0f172a; }
-  .pos-sidebar { background: #0b1120; border-right: 1px solid rgba(255, 255, 255, 0.08); padding: 0.7rem 0.5rem; display: flex; flex-direction: column; }
-  .pos-sidebar .brand { font-weight: 700; font-size: 0.8rem; color: #fff; margin-bottom: 0.8rem; }
-  .sidebar-menu { display: flex; flex-direction: column; gap: 0.2rem; }
-  
-  .menu-item { 
-    padding: 0.35rem 0.5rem; 
-    border-radius: 6px; 
-    font-size: 0.68rem; 
-    color: #94a3b8; 
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .menu-item:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
-  .menu-item.active { background: rgba(139, 92, 246, 0.18); color: #a78bfa; font-weight: 600; }
+    .wallet-stage-grid[data-phase="exiting"] .wallet-assembly {
+        transition: transform 0.21s ease-in-out, opacity 0.2s ease;
+    }
 
-  .pos-viewport { display: flex; flex-direction: column; position: relative; overflow: hidden; }
-  .pos-topbar { height: 32px; background: #1e293b; border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: space-between; padding: 0 0.7rem; font-size: 0.65rem; color: #94a3b8; }
-  .online-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
-  .avatar { background: #10b981; color: #fff; padding: 0.1rem 0.3rem; border-radius: 50%; font-size: 0.5rem; }
+    .wallet-stage-grid[data-phase="exiting"] .deck-viewport-wrap,
+    .wallet-stage-grid[data-phase="enter-prep"] .deck-viewport-wrap {
+        transform: translateY(108%) scale(0.8);
+        opacity: 0;
+        transition: none;
+    }
 
-  .stack-3d-layers { position: relative; flex: 1; transform-style: preserve-3d; }
-  .pos-layer {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: #0f172a;
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease, filter 0.5s ease;
-    backface-visibility: hidden;
-  }
+    .wallet-stage-grid[data-phase="enter-prep"] .wallet-assembly {
+        transition: none;
+    }
 
-  @media (max-width: 900px) {
-    .deck-grid { grid-template-columns: 1fr; }
-    .tilted-window { transform: none !important; }
-  }
+    .wallet-stage-grid[data-phase="opening"] .wallet-assembly {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+        transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+
+    .wallet-stage-grid[data-phase="opening"] .deck-viewport-wrap {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+        transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, opacity 0.32s ease 0.06s;
+    }
+
+    .deck-viewport {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        perspective: 1100px;
+    }
+
+    .deck-card {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(392px, 84%);
+        height: 208px;
+        padding: 1.2rem 1.35rem;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+            transform 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 0.36s ease,
+            filter 0.36s ease,
+            border-color 0.24s ease;
+    }
+
+    /* Deslizamiento más pausado solo cuando avanza automáticamente */
+    .wallet-stage-grid[data-auto="true"] .deck-card {
+        transition:
+            transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.6s ease,
+            filter 0.58s ease,
+            border-color 0.35s ease;
+    }
+
+    .deck-card[data-pos="center"] {
+        z-index: 4;
+        opacity: 1;
+        filter: blur(0px);
+        border-color: var(--border-accent);
+        transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1) rotateY(0deg);
+    }
+
+    .deck-card.accent-cyan[data-pos="center"] {
+        border-color: rgba(34, 211, 238, 0.5);
+    }
+
+    .deck-card[data-pos="next"],
+    .deck-card[data-pos="prev"] {
+        z-index: 3;
+        opacity: 0.36;
+        filter: blur(0.8px);
+        cursor: pointer;
+    }
+
+    .deck-card[data-pos="next"] {
+        transform: translate(-50%, -50%) translate3d(58%, 2px, -60px) scale(0.82) rotateY(-18deg);
+    }
+
+    .deck-card[data-pos="prev"] {
+        transform: translate(-50%, -50%) translate3d(-58%, 2px, -60px) scale(0.82) rotateY(18deg);
+    }
+
+    .deck-card[data-pos="next"]:hover,
+    .deck-card[data-pos="prev"]:hover {
+        opacity: 0.72;
+        filter: blur(0px);
+    }
+
+    .deck-card[data-pos="far-next"],
+    .deck-card[data-pos="far-prev"] {
+        z-index: 1;
+        opacity: 0;
+        filter: blur(1px);
+        pointer-events: none;
+    }
+
+    .deck-card[data-pos="far-next"] {
+        transform: translate(-50%, -50%) translate3d(92%, 6px, -130px) scale(0.68);
+    }
+
+    .deck-card[data-pos="far-prev"] {
+        transform: translate(-50%, -50%) translate3d(-92%, 6px, -130px) scale(0.68);
+    }
+
+    .deck-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+    }
+
+    .deck-tag {
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+    }
+
+    .deck-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid var(--border-accent);
+    }
+
+    .deck-card.accent-cyan .deck-icon {
+        color: var(--cyan);
+        background: var(--cyan-soft);
+        border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    .deck-card-body h3 {
+        font-size: clamp(1.08rem, 1.8vw, 1.26rem);
+        line-height: 1.2;
+        margin-bottom: 0.38rem;
+    }
+
+    .deck-card-body p {
+        color: var(--text-muted);
+        font-size: 0.84rem;
+        line-height: 1.44;
+    }
+
+    .deck-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .deck-pills span {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--text);
+        background: var(--accent-soft);
+        border: 1px solid var(--border);
+        padding: 0.2rem 0.54rem;
+        border-radius: 999px;
+    }
+
+    .wallet-dock {
+        position: relative;
+        z-index: 3;
+        width: min(560px, 100%);
+        align-self: center;
+        padding: 0.92rem 1.3rem;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border: 1px solid var(--border-accent);
+        background: var(--bg-glass);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        overflow: hidden;
+        transition: border-color 0.32s ease;
+    }
+
+    .wallet-dock::before {
+        content: "";
+        position: absolute;
+        left: 14%;
+        right: 14%;
+        top: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        opacity: 0.38;
+        transform: scaleX(0.68);
+        transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+    }
+
+    .wallet-dock.accent-cyan::before {
+        background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    }
+
+    .wallet-stage-grid[data-phase="storing"] .wallet-dock::before,
+    .wallet-stage-grid[data-phase="opening"] .wallet-dock::before {
+        opacity: 1;
+        transform: scaleX(1.06);
+    }
+
+    .wallet-dock.accent-cyan {
+        border-color: rgba(34, 211, 238, 0.42);
+    }
+
+    .dock-glow {
+        position: absolute;
+        left: 50%;
+        bottom: -28px;
+        width: 240px;
+        height: 58px;
+        transform: translateX(-50%);
+        background: radial-gradient(ellipse, rgba(168, 85, 247, 0.52) 0%, transparent 72%);
+        filter: blur(12px);
+        pointer-events: none;
+    }
+
+    .wallet-dock.accent-cyan .dock-glow {
+        background: radial-gradient(ellipse, rgba(34, 211, 238, 0.44) 0%, transparent 72%);
+    }
+
+    .dock-left,
+    .dock-center,
+    .dock-counter {
+        position: relative;
+        z-index: 1;
+    }
+
+    .dock-left {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+    }
+
+    .dock-logo-box {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid var(--border-accent);
+        flex-shrink: 0;
+    }
+
+    .wallet-dock.accent-cyan .dock-logo-box {
+        color: var(--cyan);
+        background: var(--cyan-soft);
+        border-color: rgba(34, 211, 238, 0.4);
+    }
+
+    .dock-meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+    }
+
+    .dock-meta strong {
+        font-size: 0.94rem;
+        letter-spacing: -0.01em;
+    }
+
+    .dock-meta span {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.66rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    .dock-dots {
+        display: flex;
+        align-items: center;
+        gap: 0.42rem;
+    }
+
+    .dock-dots button {
+        position: relative;
+        overflow: hidden;
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        border: 0;
+        padding: 0;
+        background: var(--border-strong);
+        cursor: pointer;
+        isolation: isolate;
+        transform: translateZ(0);
+        transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.26s ease;
+    }
+
+    .dock-dots button.is-active {
+        width: 44px;
+        background: var(--accent);
+    }
+
+    .wallet-dock.accent-cyan .dock-dots button.is-active {
+        background: var(--cyan);
+    }
+
+    /* Barra de progreso mientras el auto-avance está activo */
+    .dock-dots button.is-active.is-counting {
+        background: var(--accent-soft);
+    }
+
+    .wallet-dock.accent-cyan .dock-dots button.is-active.is-counting {
+        background: var(--cyan-soft);
+    }
+
+    .dock-dots button.is-active.is-counting::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: calc(100% + 10px);
+        background: linear-gradient(
+            90deg,
+            var(--accent) 0%,
+            var(--accent) calc(100% - 10px),
+            transparent 100%
+        );
+        will-change: transform;
+        backface-visibility: hidden;
+        transform: translate3d(-100%, 0, 0);
+        animation: dotProgress calc(var(--auto-ms, 5200ms) - 280ms) linear 280ms forwards;
+    }
+
+    .wallet-dock.accent-cyan .dock-dots button.is-active.is-counting::after {
+        background: linear-gradient(
+            90deg,
+            var(--cyan) 0%,
+            var(--cyan) calc(100% - 10px),
+            transparent 100%
+        );
+    }
+
+    .wallet-stage-grid.is-autoplay-paused .dock-dots button.is-active.is-counting::after {
+        animation-play-state: paused;
+    }
+
+    @keyframes dotProgress {
+        from { transform: translate3d(-100%, 0, 0); }
+        to { transform: translate3d(0%, 0, 0); }
+    }
+
+    .dock-counter {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        min-width: 54px;
+        text-align: right;
+    }
+
+    .morph-slot {
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+    }
+
+    .morph-slot::after {
+        content: "";
+        position: absolute;
+        inset: -20%;
+        border-radius: 50%;
+        background: radial-gradient(circle, currentColor 0%, transparent 68%);
+        opacity: 0;
+        transform: scale(0.4);
+        pointer-events: none;
+    }
+
+    .morph-slot.is-merging::after {
+        animation: mergePulse 0.62s ease-out;
+    }
+
+    @keyframes mergePulse {
+        0% { opacity: 0; transform: scale(0.45); }
+        42% { opacity: 0.28; transform: scale(1.05); }
+        100% { opacity: 0; transform: scale(1.3); }
+    }
+
+    .morph-layer {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        transition:
+            transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.38s ease,
+            filter 0.44s ease;
+    }
+
+    .morph-layer[data-state="idle"] {
+        opacity: 0;
+        transform: scale(0.65);
+        filter: blur(4px);
+        transition: none;
+        pointer-events: none;
+    }
+
+    .morph-layer[data-state="active"] {
+        z-index: 2;
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0deg);
+        filter: blur(0px) brightness(1);
+    }
+
+    .morph-layer[data-state="leaving"] {
+        z-index: 1;
+        opacity: 0;
+        transform: translateX(-10px) scale(0.55) rotate(-14deg);
+        filter: blur(6px) brightness(1.75);
+        transition:
+            transform 0.38s cubic-bezier(0.4, 0, 1, 1),
+            opacity 0.32s ease,
+            filter 0.36s ease;
+    }
+
+    .morph-slot[data-morph-dir="prev"] .morph-layer[data-state="leaving"] {
+        transform: translateX(10px) scale(0.55) rotate(14deg);
+    }
+
+    .morph-layer[data-state="entering"] {
+        z-index: 3;
+        opacity: 0;
+        transform: translateX(10px) scale(1.32) rotate(14deg);
+        filter: blur(6px) brightness(1.75);
+        transition: none;
+    }
+
+    .morph-slot[data-morph-dir="prev"] .morph-layer[data-state="entering"] {
+        transform: translateX(-10px) scale(1.32) rotate(-14deg);
+    }
+
+    .wallet-side-btn {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.72rem;
+        min-height: 204px;
+        padding: 1.35rem 0.9rem;
+        border-radius: 24px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-glass);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        color: var(--accent);
+        font: inherit;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+        transition:
+            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.28s ease,
+            box-shadow 0.28s ease;
+    }
+
+    .side-prev { grid-area: prev; }
+    .side-next { grid-area: next; }
+    .wallet-side-btn.accent-cyan { color: var(--cyan); }
+
+    .side-glow {
+        position: absolute;
+        left: 50%;
+        bottom: -44px;
+        width: 150px;
+        height: 92px;
+        transform: translateX(-50%);
+        background: radial-gradient(ellipse, currentColor 0%, transparent 72%);
+        opacity: 0.16;
+        filter: blur(14px);
+        pointer-events: none;
+        transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .wallet-side-btn:hover,
+    .wallet-side-btn:focus-visible {
+        border-color: currentColor;
+        box-shadow: var(--shadow-card);
+        outline: none;
+    }
+
+    .wallet-side-btn:hover .side-glow,
+    .wallet-side-btn:focus-visible .side-glow {
+        opacity: 0.34;
+        transform: translateX(-50%) scale(1.15);
+    }
+
+    .side-prev:hover { transform: translateX(-4px); }
+    .side-next:hover { transform: translateX(4px); }
+
+    .side-chevron,
+    .side-logo-wrap,
+    .side-label-stack {
+        position: relative;
+        z-index: 1;
+    }
+
+    .side-chevron {
+        color: var(--text);
+        opacity: 0.72;
+        transition: transform 0.24s ease, opacity 0.24s ease;
+    }
+
+    .side-prev:hover .side-chevron { transform: translateX(-2px); opacity: 1; }
+    .side-next:hover .side-chevron { transform: translateX(2px); opacity: 1; }
+
+    .side-logo-wrap {
+        width: 62px;
+        height: 62px;
+        border-radius: 17px;
+        background: var(--accent-soft);
+        border: 1px solid var(--border-accent);
+        transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+    }
+
+    .wallet-side-btn.accent-cyan .side-logo-wrap {
+        background: var(--cyan-soft);
+        border-color: rgba(34, 211, 238, 0.38);
+    }
+
+    .wallet-side-btn:hover .side-logo-wrap { transform: scale(1.06); }
+
+    .side-label-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.14rem;
+        transition: opacity 0.2s ease, transform 0.22s ease;
+    }
+
+    .side-label-stack.is-swapping {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    .side-name {
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text);
+    }
+
+    .side-count {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.66rem;
+        color: var(--text-muted);
+    }
+
+    @media (max-width: 1080px) {
+        .showcase-section {
+            --side-w: 132px;
+            --stage-gap: 1.35rem;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .showcase-section { --deck-gap: 28px; }
+
+        .wallet-stage-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-areas:
+                "center center"
+                "prev   next";
+            gap: 0.9rem;
+        }
+
+        .deck-clip { height: calc(230px + var(--deck-gap)); }
+        .deck-viewport-wrap { height: 222px; }
+
+        .deck-card {
+            width: 88%;
+            height: 204px;
+            padding: 1.05rem 1.15rem;
+        }
+
+        .deck-card[data-pos="next"],
+        .deck-card[data-pos="prev"] {
+            opacity: 0.22;
+            filter: none;
+        }
+
+        .deck-card[data-pos="next"] { transform: translate(-50%, -50%) translate3d(28%, 2px, -50px) scale(0.9) rotateY(-10deg); }
+        .deck-card[data-pos="prev"] { transform: translate(-50%, -50%) translate3d(-28%, 2px, -50px) scale(0.9) rotateY(10deg); }
+
+        .wallet-dock {
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 0.8rem 1rem;
+        }
+
+        .dock-counter { display: none; }
+
+        .wallet-side-btn {
+            flex-direction: row;
+            min-height: 70px;
+            padding: 0.65rem 0.9rem;
+            border-radius: 17px;
+            gap: 0.65rem;
+        }
+
+        .side-label-stack { align-items: flex-start; }
+
+        .side-logo-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+        }
+
+        .side-logo-wrap :global(svg) {
+            width: 26px;
+            height: 26px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .dock-dots button.is-active.is-counting::after {
+            animation: none;
+            transform: translate3d(0, 0, 0);
+        }
+    }
 </style>

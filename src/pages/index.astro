@@ -1,26 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/HeroSection.astro';
+import EcosystemSection from '../components/EcosystemSection.astro';
 import ShowcaseSection from '../components/showcase/ShowcaseSection.astro';
 import TechMetrics from '../components/TechMetrics.astro';
 import ContactSection from '../components/ContactSection.astro';
-import FontTester from '../components/FontTester.astro';
-import ShowcaseHero from '../components/showcase/ShowcaseHero.astro';
 ---
 
 <Layout titleMetaKey="landing.meta.title" descriptionMetaKey="landing.meta.description">
-  <!-- Zona 1: Hero Principal -->
-  <HeroSection />
-
-  <!-- Zona 2: Showcase "Sticky Deck Stack" con imágenes reales -->
-  <ShowcaseSection />
-
-  <!-- Zona 3: Métricas & Arquitectura -->
-  <TechMetrics />
-
-  <!-- Zona 4: Cierre & Contacto -->
-  <ContactSection />
-
-  <!-- Probador de fuentes flotante -->
-  <FontTester />
+    <HeroSection />
+    <EcosystemSection />
+    <ShowcaseSection />
+    <TechMetrics />
+    <ContactSection />
 </Layout>

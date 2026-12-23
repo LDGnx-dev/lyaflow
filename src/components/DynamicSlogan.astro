@@ -7,33 +7,31 @@ interface Props {
     initialLang?: string;
 }
 
-const { 
-    baseTextLead = "Lya", 
-    baseTextTrail = "con tu negocio",
-    initialLang = "es"
+const {
+    baseTextLead = 'Lya',
+    baseTextTrail = 'con tu negocio',
+    initialLang = 'es'
 } = Astro.props;
 
 const flowTranslations = VALID_LANGS.map((lang) => ({
     lang,
-    word: uiTranslations[lang]?.landing?.sloganVerb || "FLUYE"
+    word: uiTranslations[lang]?.landing?.sloganVerb || 'FLUYE'
 }));
 
 const sortedTranslations = [
-    ...flowTranslations.filter(t => t.lang === initialLang),
-    ...flowTranslations.filter(t => t.lang !== initialLang)
+    ...flowTranslations.filter((t) => t.lang === initialLang),
+    ...flowTranslations.filter((t) => t.lang !== initialLang)
 ];
 ---
 
 <h1 class="hero-slogan animate-fade-in animate-delay-1">
     <span data-meta="landing.slogan.lead">{baseTextLead}</span>
-    
-    <!-- Ancla de palabras -->
+
     <span id="word-anchor" class="slogan-word-anchor">
-        <span id="layer-active" class="slogan-jelly-layer" data-meta="landing.slogan.verb">
+        <span id="layer-active" class="slogan-jelly-layer">
             {sortedTranslations[0].word}
         </span>
-        <span id="layer-incoming" class="slogan-jelly-layer dissolve-in-prepare" aria-hidden="true">
-        </span>
+        <span id="layer-incoming" class="slogan-jelly-layer dissolve-in-prepare" aria-hidden="true"></span>
     </span>
 
     <span data-meta="landing.slogan.trail">{baseTextTrail}</span>
@@ -47,54 +45,121 @@ const sortedTranslations = [
 
         if (!anchor || !activeLayer || !incomingLayer || sortedTranslations.length <= 1) return;
 
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let currentIndex = 0;
 
-        // Función para medir el ancho exacto del texto con la fuente computada en tiempo real
         const measureTextWidth = (text, element) => {
-            const canvas = measureTextWidth.canvas || (measureTextWidth.canvas = document.createElement("canvas"));
-            const context = canvas.getContext("2d");
+            const canvas = measureTextWidth.canvas || (measureTextWidth.canvas = document.createElement('canvas'));
+            const ctx = canvas.getContext('2d');
             const style = window.getComputedStyle(element);
-            context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-            return context.measureText(text).width;
+            ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            return ctx.measureText(text).width;
         };
 
-        // Asignar el ancho exacto inicial al contenedor
-        const initialWidth = measureTextWidth(sortedTranslations[0].word, activeLayer);
-        anchor.style.width = `${initialWidth + 12}px`; // 12px de margen orgánico
+        const setWidth = (text, el) => {
+            anchor.style.width = `${Math.ceil(measureTextWidth(text, el)) + 14}px`;
+        };
 
-        setInterval(() => {
-            currentIndex = (currentIndex + 1) % sortedTranslations.length;
+        const swapTo = (nextIndex) => {
+            currentIndex = nextIndex;
             const nextWord = sortedTranslations[currentIndex].word;
 
-            // 1. Preparar la palabra entrante en la capa secundaria
+            if (prefersReduced) {
+                activeLayer.textContent = nextWord;
+                setWidth(nextWord, activeLayer);
+                return;
+            }
+
             incomingLayer.textContent = nextWord;
-            incomingLayer.className = "slogan-jelly-layer dissolve-in-prepare";
-
-            // 2. Calcular el nuevo ancho de la palabra entrante
-            const nextWidth = measureTextWidth(nextWord, incomingLayer);
-
-            // Force reflow para registrar el estado inicial
+            incomingLayer.className = 'slogan-jelly-layer dissolve-in-prepare';
+            setWidth(nextWord, incomingLayer);
             void incomingLayer.offsetWidth;
 
-            // 3. Animar simultáneamente:
-            // - El contenedor ajusta su ancho con fluidez
-            // - La palabra vieja se disuelve y expande (dissolve-out)
-            // - La palabra nueva aparece fusionándose hacia el centro
-            anchor.style.width = `${nextWidth + 12}px`;
             activeLayer.classList.add('dissolve-out');
             incomingLayer.classList.remove('dissolve-in-prepare');
 
-            // 4. Intercambiar referencias de las capas al terminar la transición (650ms)
             setTimeout(() => {
-                activeLayer.textContent = "";
-                activeLayer.className = "slogan-jelly-layer dissolve-in-prepare";
-                
-                // Swap de elementos
-                const temp = activeLayer;
+                activeLayer.textContent = '';
+                activeLayer.className = 'slogan-jelly-layer dissolve-in-prepare';
+                const tmp = activeLayer;
                 activeLayer = incomingLayer;
-                incomingLayer = temp;
+                incomingLayer = tmp;
             }, 650);
+        };
 
-        }, 3200); // Ritmo pausado y relajado de respiración de medusa
+        setWidth(sortedTranslations[0].word, activeLayer);
+        window.addEventListener('resize', () => {
+            setWidth(activeLayer.textContent || sortedTranslations[currentIndex].word, activeLayer);
+        });
+
+        let timer = setInterval(() => swapTo((currentIndex + 1) % sortedTranslations.length), 3200);
+
+        // Si el usuario cambia idioma manualmente, salta al verbo de ese idioma
+        window.addEventListener('lyaflow:langchange', (e) => {
+            const targetLang = e.detail?.lang;
+            const idx = sortedTranslations.findIndex((item) => item.lang === targetLang);
+            if (idx >= 0 && idx !== currentIndex) {
+                clearInterval(timer);
+                swapTo(idx);
+                if (!prefersReduced) {
+                    timer = setInterval(() => swapTo((currentIndex + 1) % sortedTranslations.length), 3200);
+                }
+            }
+        });
     });
 </script>
+
+<style>
+    .hero-slogan {
+        font-size: clamp(2.15rem, 5.6vw, 4.3rem);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1.35rem;
+        letter-spacing: -0.025em;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.24em;
+    }
+
+    .slogan-word-anchor {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        vertical-align: middle;
+        height: 1.22em;
+        padding: 0 0.08em;
+        transition: width 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .slogan-jelly-layer {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        color: var(--accent);
+        font-size: 1.02em;
+        white-space: nowrap;
+        text-shadow: 0 0 24px rgba(168, 85, 247, 0.45);
+        transition:
+            opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+            transform 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+            filter 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: opacity, transform, filter;
+    }
+
+    .slogan-jelly-layer.dissolve-out {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.16);
+        filter: blur(8px);
+    }
+
+    .slogan-jelly-layer.dissolve-in-prepare {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.86);
+        filter: blur(8px);
+    }
+</style>

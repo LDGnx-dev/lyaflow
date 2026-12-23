@@ -2,36 +2,163 @@
   "landing": {
     "sloganVerb": "FLUYE",
     "meta": {
-      "title": "Lyaflow | Punto de Venta Ágil",
-      "description": "Sistema de punto de venta rápido, intuitivo y moderno."
+      "title": "Lyaflow | Punto de Venta Offline-First",
+      "description": "Sistema de punto de venta offline-first, veloz y diseñado para escalar en una o múltiples sucursales."
+    },
+    "slogan": {
+      "lead": "Lya",
+      "trail": "con tu negocio"
+    },
+    "rail": {
+      "hero": "Inicio",
+      "ecosystem": "Ecosistema",
+      "modules": "Módulos",
+      "arch": "Arquitectura",
+      "beta": "Beta"
     },
     "nav": {
-      "features": "Características",
+      "ecosystem": "Ecosistema",
+      "features": "Módulos",
+      "architecture": "Arquitectura",
       "contact": "Contacto",
-      "login": "Iniciar Sesión"
+      "login": "Iniciar sesión"
     },
     "hero": {
       "badge": "v1.0 Beta",
-      "subtitle": "Punto de venta intuitivo, veloz y diseñado para adaptarse al ritmo real de tus operaciones.",
+      "subtitle": "Punto de venta que sigue cobrando sin internet, ágil en caja y listo para crecer a una o varias sucursales.",
+      "ring1Value": "Ligero",
+      "ring1": "En caja",
+      "ring2": "Sin red",
+      "ring3": "Cobro",
       "cta": {
-        "primary": "Probar Demo",
-        "secondary": "Saber Más"
+        "primary": "Explorar módulos",
+        "secondary": "Solicitar beta"
       }
     },
-    "features": {
-      "title": "Diseñado para el ritmo de tu día a día",
-      "card1": {
-        "title": "Ultra Rápido",
-        "desc": "Interacciones fluidas y cobros al instante sin demoras en la interfaz."
+    "ecosystem": {
+      "badge": "Ecosistema",
+      "title": "Un mismo núcleo para toda tu operación",
+      "subtitle": "Comienza por la caja y escala hacia control gerencial y almacén central cuando lo necesites.",
+      "statusBeta": "En Beta",
+      "statusRoadmap": "Arquitectura",
+      "explore": "Explorar",
+      "retail": {
+        "title": "Retail POS",
+        "desc": "Cobros en milisegundos con atajos de teclado, tickets de 80mm e IndexedDB local sin depender de internet."
       },
-      "card2": {
-        "title": "Inventario Claro",
-        "desc": "Control de existencias y catálogo organizados de forma transparente."
+      "hub": {
+        "title": "Lyaflow Hub",
+        "desc": "Control gerencial multi-sucursal, cortes consolidados, márgenes por turno y permisos por usuario."
       },
-      "card3": {
-        "title": "Confiable",
-        "desc": "Operación continua con arquitectura offline-first siempre lista."
+      "cedis": {
+        "title": "CEDIS",
+        "desc": "Gestión central de almacén, alertas de stock crítico y traspasos trazables hacia cada tienda."
       }
+    },
+    "showcase": {
+      "title": "Explora cada suite por dentro",
+      "modulesUnit": "módulos",
+      "modulePrefix": "MÓDULO",
+      "sales": {
+        "title": "Panel de Ventas & Cobro Ágil",
+        "desc": "Cobros en milisegundos con atajos de teclado [F2], pagos parciales y catálogo rápido guardado en IndexedDB.",
+        "pills": { "p1": "Atajos F2", "p2": "Pagos parciales", "p3": "Ticket 80mm" }
+      },
+      "closure": {
+        "title": "Control & Cierre de Caja",
+        "desc": "Arqueos transparentes en tiempo real con cuadre automatizado de efectivo, fondo inicial y tarjetas.",
+        "pills": { "p1": "Arqueos Z/X", "p2": "Efectivo & Tarjeta", "p3": "Cuadre automático" }
+      },
+      "history": {
+        "title": "Histórico & Auditoría",
+        "desc": "Consulta tickets emitidos, cancelaciones, devoluciones y márgenes por turno listos para sincronizar.",
+        "pills": { "p1": "Trazabilidad", "p2": "Devoluciones", "p3": "Sync MongoDB" }
+      },
+      "inventory": {
+        "title": "Inventario & Stock Crítico",
+        "desc": "Catálogo con etiquetas, control de existencias multi-sucursal y alertas antes de quedarte sin producto.",
+        "pills": { "p1": "Stock crítico", "p2": "Multi-sucursal", "p3": "Etiquetas" }
+      },
+      "config": {
+        "title": "Identidad & Mascotas Lya",
+        "desc": "Personalización de marca, tickets y variantes vectoriales ligeras de la mascota Lya.",
+        "pills": { "p1": "SVG inline", "p2": "Branding", "p3": "Multi-idioma" }
+      },
+      "hub": {
+        "branches": {
+          "title": "Panel Multi-Sucursal",
+          "desc": "Visibilidad consolidada de ventas activas, estado de sincronización y cajas por tienda.",
+          "pills": { "p1": "Tiempo real", "p2": "Estado de red", "p3": "KPIs" }
+        },
+        "reports": {
+          "title": "Cortes Consolidados & Márgenes",
+          "desc": "Comparativo de cierres por turno, utilidades brutas y mermas en una sola vista gerencial.",
+          "pills": { "p1": "Cortes Z", "p2": "Márgenes", "p3": "Exportación" }
+        },
+        "roles": {
+          "title": "Roles & Auditoría de Personal",
+          "desc": "Control granular de autorizaciones para devoluciones, anulaciones y aperturas de caja.",
+          "pills": { "p1": "RBAC", "p2": "Bitácora", "p3": "Multi-tenant" }
+        }
+      },
+      "cedis": {
+        "stock": {
+          "title": "Almacén Central",
+          "desc": "Recepción de proveedores, entradas por lote y disponibilidad global antes de distribuir.",
+          "pills": { "p1": "Lotes", "p2": "Proveedores", "p3": "Existencias" }
+        },
+        "alerts": {
+          "title": "Alertas de Stock Crítico",
+          "desc": "Detección anticipada de agotamiento por sucursal para reabastecer sin frenar ventas.",
+          "pills": { "p1": "Mínimos", "p2": "Prioridad", "p3": "Notificaciones" }
+        },
+        "transfers": {
+          "title": "Traspasos Trazables",
+          "desc": "Órdenes de envío entre almacén y tiendas con confirmación de recepción y folio único.",
+          "pills": { "p1": "Folios", "p2": "En tránsito", "p3": "Conciliación" }
+        }
+      }
+    },
+    "arch": {
+      "badge": "Estabilidad & Velocidad",
+      "title": "Pensado para no detener tus ventas",
+      "subtitle": "Corre ligero en equipos sencillos y sigue cobrando aunque se corte el internet en tu sucursal.",
+      "m1": {
+        "num": "Ligero",
+        "title": "Equipos modestos",
+        "desc": "Funciona fluido en computadoras de caja básicas sin exigir hardware caro ni saturar la memoria."
+      },
+      "m2": {
+        "title": "Sigue cobrando sin red",
+        "desc": "Registra ventas y emite tickets aunque falle el Wi‑Fi; todo queda resguardado en la misma caja."
+      },
+      "m3": {
+        "title": "Cobro al instante",
+        "desc": "Respuesta inmediata al cobrar y cambios ágiles entre vistas para evitar filas en horas pico."
+      },
+      "n1Tag": "EN CAJA",
+      "n1Title": "Guardado local",
+      "n1": "Ventas seguras aunque no haya señal",
+      "n2Tag": "AL RECONECTAR",
+      "n2Title": "Envío automático",
+      "n2": "Ordenado y sin duplicar cobros",
+      "n3Tag": "EN LA NUBE",
+      "n3Title": "Respaldo multi-sucursal",
+      "n3": "Tu operación al día en todas tus tiendas"
+    },
+    "contact": {
+      "badge": "Acceso Beta",
+      "title": "¿Listo para hacer fluir tu negocio?",
+      "subtitle": "Ponte en contacto para solicitar acceso anticipado a la beta o agendar una demostración.",
+      "emailLabel": "Correo directo",
+      "cta": "Enviar correo",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "waHint": "Soporte automatizado",
+      "waActive": "Asistente en línea",
+      "waCta": "Abrir WhatsApp",
+      "soon": "Próximamente",
+      "backTop": "Volver al inicio"
     },
     "footer": {
       "rights": "Todos los derechos reservados."

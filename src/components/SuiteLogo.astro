@@ -1,0 +1,93 @@
+---
+interface Props {
+    suite: 'retail' | 'hub' | 'cedis';
+    size?: number;
+}
+
+const { suite, size = 28 } = Astro.props;
+---
+
+{suite === 'retail' && (
+    <svg
+        class="suite-logo"
+        viewBox="0 0 32 32"
+        width={size}
+        height={size}
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <!-- Medusa dentro del carrito -->
+        <path d="M12 13 C12 5.4 23 5.4 23 13 Q17.5 14.3 12 13 Z" fill="currentColor" fill-opacity="0.2" />
+        <path d="M14.6 13.4 C14.1 15.6 15.2 17 14.4 19.2" />
+        <path d="M17.5 13.6 C18.1 15.8 16.9 17.2 17.5 19.8" />
+        <path d="M20.4 13.4 C21 15.6 19.9 17 20.6 19.2" />
+        <!-- Carrito de compras -->
+        <path d="M3 9 H6.5 L10.2 22 H24.5 L27.5 13.5" />
+        <path d="M8.4 15.5 H26.8" stroke-opacity="0.45" />
+        <circle cx="12.2" cy="26.2" r="2" />
+        <circle cx="22.4" cy="26.2" r="2" />
+    </svg>
+)}
+
+{suite === 'hub' && (
+    <svg
+        class="suite-logo"
+        viewBox="0 0 32 32"
+        width={size}
+        height={size}
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <!-- Colmena (3 hexágonos teselados) -->
+        <polygon points="16,12.5 20,14.8 20,19.4 16,21.7 12,19.4 12,14.8" fill="currentColor" fill-opacity="0.16" />
+        <polygon points="12,19.4 16,21.7 16,26.3 12,28.6 8,26.3 8,21.7" fill="currentColor" fill-opacity="0.1" />
+        <polygon points="20,19.4 24,21.7 24,26.3 20,28.6 16,26.3 16,21.7" fill="currentColor" fill-opacity="0.1" />
+        <!-- Medusa sobre la colmena -->
+        <path d="M10 10.6 C10 2.8 22 2.8 22 10.6 Q16 12 10 10.6 Z" fill="currentColor" fill-opacity="0.22" />
+        <path d="M12.6 11.1 C11.9 13.4 10.8 14.8 10.4 16.8" />
+        <path d="M14.8 11.4 C14.5 13 15 14.2 14.5 15.8" />
+        <path d="M17.2 11.4 C17.5 13 17 14.2 17.5 15.8" />
+        <path d="M19.4 11.1 C20.1 13.4 21.2 14.8 21.6 16.8" />
+    </svg>
+)}
+
+{suite === 'cedis' && (
+    <svg
+        class="suite-logo"
+        viewBox="0 0 32 32"
+        width={size}
+        height={size}
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <!-- Almacén -->
+        <path d="M4.8 27.5 V12.2 L16 4.8 L27.2 12.2 V27.5" fill="currentColor" fill-opacity="0.06" />
+        <path d="M3.2 27.5 H28.8" />
+        <path d="M8.4 27.5 V13.8 H23.6 V27.5" />
+        <path d="M13 10.8 H19" stroke-opacity="0.5" />
+        <!-- Medusa dentro del almacén -->
+        <path d="M11.4 20.4 C11.4 14.9 20.6 14.9 20.6 20.4 Q16 21.6 11.4 20.4 Z" fill="currentColor" fill-opacity="0.22" />
+        <path d="M13.5 21.1 C12.9 23 14.1 24.3 13.3 25.9" />
+        <path d="M16 21.3 C16.6 23.2 15.4 24.6 16 26.2" />
+        <path d="M18.5 21.1 C19.1 23 17.9 24.3 18.7 25.9" />
+    </svg>
+)}
+
+<style>
+    .suite-logo {
+        display: block;
+        flex-shrink: 0;
+    }
+</style>

@@ -2,36 +2,163 @@
   "landing": {
     "sloganVerb": "FLIESST",
     "meta": {
-      "title": "Lyaflow | Schnelles Kassensystem",
-      "description": "Schnelles, intuitives und modernes POS-System."
+      "title": "Lyaflow | Offline-First Kassensystem",
+      "description": "Schnelles Offline-First Kassensystem für eine Filiale oder wachsende Filialnetze."
+    },
+    "slogan": {
+      "lead": "Lya",
+      "trail": "mit Ihrem Geschäft"
+    },
+    "rail": {
+      "hero": "Start",
+      "ecosystem": "Ökosystem",
+      "modules": "Module",
+      "arch": "Stabilität",
+      "beta": "Beta"
     },
     "nav": {
-      "features": "Funktionen",
+      "ecosystem": "Ökosystem",
+      "features": "Module",
+      "architecture": "Architektur",
       "contact": "Kontakt",
       "login": "Anmelden"
     },
     "hero": {
       "badge": "v1.0 Beta",
-      "subtitle": "Intuitives und schnelles Kassensystem, entwickelt für den echten Arbeitsalltag.",
+      "subtitle": "Ein Kassensystem, das auch ohne Internet weiterkassiert, blitzschnell reagiert und mit einer oder mehreren Filialen wächst.",
+      "ring1Value": "Leicht",
+      "ring1": "Hardware",
+      "ring2": "Offline",
+      "ring3": "Checkout",
       "cta": {
-        "primary": "Demo Testen",
-        "secondary": "Mehr Erfahren"
+        "primary": "Module entdecken",
+        "secondary": "Beta anfragen"
       }
     },
-    "features": {
-      "title": "Entwickelt für Ihre täglichen Abläufe",
-      "card1": {
-        "title": "Ultra Schnell",
-        "desc": "Flüssige Bedienung und reibungslose Kassiervorgänge."
+    "ecosystem": {
+      "badge": "Ökosystem",
+      "title": "Ein Kern für Ihren gesamten Betrieb",
+      "subtitle": "Starten Sie an der Kasse und erweitern Sie bei Bedarf um Filialsteuerung und Zentrallager.",
+      "statusBeta": "In Beta",
+      "statusRoadmap": "Architektur",
+      "explore": "Entdecken",
+      "retail": {
+        "title": "Retail POS",
+        "desc": "Kassieren in Millisekunden mit Tastenkürzeln, 80-mm-Bons und lokalem IndexedDB ganz ohne Internet."
       },
-      "card2": {
-        "title": "Klare Lagerhaltung",
-        "desc": "Bestandsübersicht und Produktkatalog transparent organisiert."
+      "hub": {
+        "title": "Lyaflow Hub",
+        "desc": "Zentrale Filialsteuerung, konsolidierte Tagesabschlüsse, Margen pro Schicht und Benutzerrechte."
       },
-      "card3": {
-        "title": "Zuverlässig",
-        "desc": "Offline-first Architektur für unterbrechungsfreie Nutzung."
+      "cedis": {
+        "title": "CEDIS",
+        "desc": "Zentrallagerverwaltung, Warnungen bei Mindestbestand und nachvollziehbare Umlagerungen in jede Filiale."
       }
+    },
+    "showcase": {
+      "title": "Jede Suite im Detail entdecken",
+      "modulesUnit": "Module",
+      "modulePrefix": "MODUL",
+      "sales": {
+        "title": "Verkauf & Schneller Checkout",
+        "desc": "Bezahlvorgänge in Sekundenbruchteilen mit [F2]-Kürzeln, Teilzahlungen und schnellem IndexedDB-Katalog.",
+        "pills": { "p1": "F2-Kürzel", "p2": "Teilzahlung", "p3": "80-mm-Bon" }
+      },
+      "closure": {
+        "title": "Kassenkontrolle & Abschluss",
+        "desc": "Transparente Echtzeit-Zählung mit automatischem Abgleich von Bargeld, Wechselgeld und Karten.",
+        "pills": { "p1": "Z/X-Bericht", "p2": "Bar & Karte", "p3": "Auto-Abgleich" }
+      },
+      "history": {
+        "title": "Verlauf & Prüfung",
+        "desc": "Prüfen Sie ausgestellte Bons, Stornos, Retouren und Schichtmargen direkt bereit für den Abgleich.",
+        "pills": { "p1": "Nachweisbar", "p2": "Retouren", "p3": "MongoDB-Sync" }
+      },
+      "inventory": {
+        "title": "Bestand & Kritische Artikel",
+        "desc": "Artikelkatalog mit Labels, filialübergreifender Bestand und Warnungen vor Ausverkauf.",
+        "pills": { "p1": "Mindestbestand", "p2": "Multi-Filiale", "p3": "Labels" }
+      },
+      "config": {
+        "title": "Marke & Lya-Maskottchen",
+        "desc": "Anpassung von Branding, Kassenbons und schlanken Vektorvarianten des Lya-Maskottchens.",
+        "pills": { "p1": "Inline-SVG", "p2": "Branding", "p3": "Mehrsprachig" }
+      },
+      "hub": {
+        "branches": {
+          "title": "Multi-Filial-Übersicht",
+          "desc": "Konsolidierte Sicht auf aktive Umsätze, Sync-Status und Kassen je Standort.",
+          "pills": { "p1": "Echtzeit", "p2": "Netzstatus", "p3": "KPIs" }
+        },
+        "reports": {
+          "title": "Konsolidierte Abschlüsse & Margen",
+          "desc": "Vergleich von Schichtabschlüssen, Rohgewinn und Verlusten in einer kompakten Leitansicht.",
+          "pills": { "p1": "Z-Abschluss", "p2": "Margen", "p3": "Export" }
+        },
+        "roles": {
+          "title": "Rollen & Personal-Audit",
+          "desc": "Feingranulare Freigaben für Retouren, Stornierungen und Kassenöffnungen.",
+          "pills": { "p1": "RBAC", "p2": "Protokoll", "p3": "Mandantenfähig" }
+        }
+      },
+      "cedis": {
+        "stock": {
+          "title": "Zentrallager",
+          "desc": "Wareneingang, Chargenerfassung und Gesamtverfügbarkeit vor der Verteilung.",
+          "pills": { "p1": "Chargen", "p2": "Lieferanten", "p3": "Bestände" }
+        },
+        "alerts": {
+          "title": "Bestandswarnungen",
+          "desc": "Frühzeitige Erkennung von Engpässen pro Filiale für Nachschub ohne Verkaufsstopp.",
+          "pills": { "p1": "Minimum", "p2": "Priorität", "p3": "Meldungen" }
+        },
+        "transfers": {
+          "title": "Lückenlose Umlagerungen",
+          "desc": "Lieferaufträge zwischen Lager und Filialen mit Empfangsbestätigung und eindeutiger Nummer.",
+          "pills": { "p1": "Belegnummern", "p2": "Unterwegs", "p3": "Abgleich" }
+        }
+      }
+    },
+    "arch": {
+      "badge": "Zuverlässigkeit & Tempo",
+      "title": "Gebaut, damit der Verkauf nie stoppt",
+      "subtitle": "Läuft schlank auf einfacher Hardware und kassiert weiter, selbst wenn in der Filiale das Internet ausfällt.",
+      "m1": {
+        "num": "Leicht",
+        "title": "Einfache Hardware",
+        "desc": "Läuft flüssig auf normalen Kassen-PCs ohne teure Upgrades oder hohen Speicherbedarf."
+      },
+      "m2": {
+        "title": "Offline weiterverkaufen",
+        "desc": "Erfassen Sie Verkäufe und Bons auch ohne WLAN; alles bleibt sicher auf der Kasse gespeichert."
+      },
+      "m3": {
+        "title": "Sofortiger Checkout",
+        "desc": "Direkte Reaktion beim Kassieren und flinke Wechsel zwischen Ansichten gegen lange Schlangen."
+      },
+      "n1Tag": "AN DER KASSE",
+      "n1Title": "Lokal gesichert",
+      "n1": "Umsätze auch ohne Signal sicher",
+      "n2Tag": "BEI RECONNECT",
+      "n2Title": "Auto-Sync",
+      "n2": "Geordnet und ohne Dubletten",
+      "n3Tag": "IN DER CLOUD",
+      "n3Title": "Filial-Backup",
+      "n3": "Alle Standorte zentral aktuell"
+    },
+    "contact": {
+      "badge": "Beta-Zugang",
+      "title": "Bereit, Ihren Betrieb in Fluss zu bringen?",
+      "subtitle": "Kontaktieren Sie uns für frühen Beta-Zugang oder eine persönliche Live-Demo.",
+      "emailLabel": "Direkte E-Mail",
+      "cta": "E-Mail senden",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "waHint": "Automatisierter Support",
+      "waActive": "Assistent online",
+      "waCta": "WhatsApp öffnen",
+      "soon": "Demnächst",
+      "backTop": "Nach oben"
     },
     "footer": {
       "rights": "Alle Rechte vorbehalten."

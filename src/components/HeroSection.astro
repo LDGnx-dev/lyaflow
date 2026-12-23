@@ -1,128 +1,301 @@
 ---
 import DynamicSlogan from './DynamicSlogan.astro';
+
+interface HeroRing {
+    value: string;
+    valueKey?: string;
+    labelKey: string;
+    fallback: string;
+    dash: number;
+    color: 'purple' | 'cyan';
+}
+
+const rings: HeroRing[] = [
+    { value: 'Ligero', valueKey: 'landing.hero.ring1Value', labelKey: 'landing.hero.ring1', fallback: 'En caja', dash: 92, color: 'purple' },
+    { value: '100%', labelKey: 'landing.hero.ring2', fallback: 'Sin red', dash: 100, color: 'cyan' },
+    { value: '0.2s', labelKey: 'landing.hero.ring3', fallback: 'Cobro', dash: 88, color: 'purple' }
+];
 ---
 
 <section id="inicio" class="section-slide hero-slide">
+    <div class="hero-glow" aria-hidden="true"></div>
+
     <div class="container hero-content">
         <span class="badge badge-pulse animate-fade-in" data-meta="landing.hero.badge">
             v1.0 Beta
         </span>
 
-        <DynamicSlogan 
-            baseTextLead="Lya" 
-            baseTextTrail="con tu negocio" 
-        />
+        <DynamicSlogan baseTextLead="Lya" baseTextTrail="con tu negocio" />
 
-        <p class="animate-fade-in animate-delay-2" data-meta="landing.hero.subtitle">
-            Punto de venta intuitivo, veloz y diseñado para adaptarse al ritmo real de tus operaciones.
+        <p class="hero-subtitle animate-fade-in animate-delay-2" data-meta="landing.hero.subtitle">
+            Punto de venta que sigue cobrando sin internet, ágil en caja y listo para crecer a una o varias sucursales.
         </p>
 
-        <div class="hero-actions animate-fade-in animate-delay-3">
-            <a href="#producto" class="btn-primary smooth-blur-btn" data-meta="landing.hero.cta.primary">Explorar Sistema</a>
-            <a href="#contacto" class="btn-secondary smooth-blur-btn" data-meta="landing.hero.cta.secondary">Saber Más</a>
+        <!-- 3 mini-badges con anillo SVG -->
+        <div class="hero-rings animate-fade-in animate-delay-3" aria-label="Ventajas clave">
+            {rings.map((ring) => (
+                <div class={`ring-pill ring-${ring.color}`}>
+                    <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+                        <circle class="ring-track" cx="20" cy="20" r="16" />
+                        <circle
+                            class="ring-fill"
+                            cx="20"
+                            cy="20"
+                            r="16"
+                            stroke-dasharray="100.5"
+                            stroke-dashoffset={100.5 - (100.5 * ring.dash) / 100}
+                        />
+                    </svg>
+                    <div class="ring-text">
+                        <strong data-meta={ring.valueKey}>{ring.value}</strong>
+                        <span data-meta={ring.labelKey}>{ring.fallback}</span>
+                    </div>
+                </div>
+            ))}
         </div>
     </div>
 
-    <a href="#producto" class="scroll-indicator smooth-blur-btn" aria-label="Desplazarse hacia abajo">
+    <a href="#ecosistema" class="scroll-indicator" aria-label="Desplazarse al ecosistema">
         <span class="mouse-icon"></span>
     </a>
+
+    <div class="chamfer-divider" aria-hidden="true">
+        <svg viewBox="0 0 360 18" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M0 1H120L142 17H218L240 1H360" />
+        </svg>
+    </div>
 </section>
 
-<!-- En src/components/HeroSection.astro -->
-<script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
-        const blurLinks = document.querySelectorAll('.smooth-blur-btn');
-
-        blurLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                const targetId = link.getAttribute('href');
-                if (!targetId || !targetId.startsWith('#')) return;
-
-                const targetElement = document.querySelector(targetId);
-                if (!targetElement) return;
-
-                e.preventDefault();
-
-                // 1. Activar desenfoque ultrarrápido
-                document.body.classList.add('blur-scrolling');
-
-                // 2. Desplazarse al instante
-                targetElement.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-
-                // 3. Quitar el blur casi de inmediato (280ms)
-                setTimeout(() => {
-                    document.body.classList.remove('blur-scrolling');
-                    history.pushState(null, '', targetId);
-                }, 280);
-            });
-        });
-    });
-</script>
-
 <style>
-    /* Centrado absoluto dentro del viewport */
     .hero-slide {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 0;
-        margin: 0;
+        overflow: hidden;
+        padding-top: 5.5rem;
+        padding-bottom: 6.25rem;
     }
+
+    /* Capas elípticas que se desvanecen a alpha 0 antes de tocar ningún borde */
+    .hero-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(
+                ellipse 46% 40% at 50% 48%,
+                rgba(168, 85, 247, 0.24) 0%,
+                rgba(168, 85, 247, 0.14) 24%,
+                rgba(168, 85, 247, 0.065) 48%,
+                rgba(168, 85, 247, 0.02) 72%,
+                rgba(168, 85, 247, 0) 100%
+            ),
+            radial-gradient(
+                ellipse 32% 28% at 59% 52%,
+                rgba(34, 211, 238, 0.11) 0%,
+                rgba(34, 211, 238, 0.05) 36%,
+                rgba(34, 211, 238, 0.014) 68%,
+                rgba(34, 211, 238, 0) 100%
+            ),
+            radial-gradient(
+                ellipse 30% 26% at 40% 44%,
+                rgba(124, 58, 237, 0.13) 0%,
+                rgba(124, 58, 237, 0.045) 42%,
+                rgba(124, 58, 237, 0) 100%
+            );
+    }
+
+    :global([data-theme="light"]) .hero-glow {
+        background:
+            radial-gradient(
+                ellipse 46% 40% at 50% 48%,
+                rgba(124, 58, 237, 0.12) 0%,
+                rgba(124, 58, 237, 0.065) 30%,
+                rgba(124, 58, 237, 0.02) 62%,
+                rgba(124, 58, 237, 0) 100%
+            ),
+            radial-gradient(
+                ellipse 32% 28% at 59% 52%,
+                rgba(8, 145, 178, 0.08) 0%,
+                rgba(8, 145, 178, 0.03) 45%,
+                rgba(8, 145, 178, 0) 100%
+            ),
+            radial-gradient(
+                ellipse 30% 26% at 40% 44%,
+                rgba(168, 85, 247, 0.08) 0%,
+                rgba(168, 85, 247, 0.02) 50%,
+                rgba(168, 85, 247, 0) 100%
+            );
+    }
+
     .hero-content {
+        position: relative;
+        z-index: 1;
         text-align: center;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
     }
-    .hero-content p {
+
+    .hero-subtitle {
         color: var(--text-muted);
-        font-size: 1.15rem;
-        max-width: 620px;
-        margin: 0 auto 2.2rem;
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        max-width: 56ch;
+        margin: 0 auto 2.4rem;
     }
-    .hero-actions {
+
+    .hero-rings {
         display: flex;
-        gap: 1rem;
+        flex-wrap: wrap;
         justify-content: center;
+        gap: 0.9rem;
     }
+
+    .ring-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.45rem 0.95rem 0.45rem 0.55rem;
+        border-radius: 999px;
+        background: var(--bg-glass);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .ring-pill:hover {
+        border-color: var(--border-accent);
+        transform: translateY(-2px);
+    }
+
+    .ring-cyan:hover {
+        border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .ring-pill svg {
+        transform: rotate(-90deg);
+        flex-shrink: 0;
+    }
+
+    .ring-track {
+        fill: none;
+        stroke: var(--border-strong);
+        stroke-width: 2.5;
+    }
+
+    .ring-fill {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+    }
+
+    .ring-cyan .ring-fill {
+        stroke: var(--cyan);
+    }
+
+    .ring-text {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        line-height: 1.15;
+    }
+
+    .ring-text strong {
+        font-size: 0.88rem;
+        color: var(--text);
+    }
+
+    .ring-text span {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
     .scroll-indicator {
         position: absolute;
-        bottom: 2.5rem;
+        bottom: 2.6rem;
         left: 50%;
         transform: translateX(-50%);
         opacity: 0.6;
-        transition: opacity 0.3s;
+        transition: opacity 0.2s ease;
+        z-index: 2;
     }
+
     .scroll-indicator:hover {
         opacity: 1;
     }
+
     .mouse-icon {
         display: block;
-        width: 24px;
-        height: 38px;
-        border: 2px solid var(--text-muted);
+        width: 22px;
+        height: 36px;
+        border: 1.8px solid var(--text-muted);
         border-radius: 12px;
         position: relative;
     }
+
     .mouse-icon::before {
         content: '';
         position: absolute;
         top: 6px;
         left: 50%;
         transform: translateX(-50%);
-        width: 4px;
-        height: 8px;
+        width: 3.5px;
+        height: 7px;
         background: var(--accent);
         border-radius: 2px;
         animation: scrollBounce 2s infinite;
     }
+
     @keyframes scrollBounce {
         0% { transform: translate(-50%, 0); opacity: 1; }
-        100% { transform: translate(-50%, 14px); opacity: 0; }
+        100% { transform: translate(-50%, 13px); opacity: 0; }
+    }
+
+    @media (max-width: 640px) {
+        .hero-glow {
+            background:
+                radial-gradient(
+                    ellipse 50% 34% at 50% 48%,
+                    rgba(168, 85, 247, 0.22) 0%,
+                    rgba(168, 85, 247, 0.11) 30%,
+                    rgba(168, 85, 247, 0.035) 62%,
+                    rgba(168, 85, 247, 0) 100%
+                ),
+                radial-gradient(
+                    ellipse 40% 24% at 62% 53%,
+                    rgba(34, 211, 238, 0.1) 0%,
+                    rgba(34, 211, 238, 0.025) 55%,
+                    rgba(34, 211, 238, 0) 100%
+                );
+        }
+
+        :global([data-theme="light"]) .hero-glow {
+            background:
+                radial-gradient(
+                    ellipse 50% 34% at 50% 48%,
+                    rgba(124, 58, 237, 0.11) 0%,
+                    rgba(124, 58, 237, 0.04) 40%,
+                    rgba(124, 58, 237, 0) 100%
+                ),
+                radial-gradient(
+                    ellipse 40% 24% at 62% 53%,
+                    rgba(8, 145, 178, 0.07) 0%,
+                    rgba(8, 145, 178, 0) 60%
+                );
+        }
+    }
+
+    @media (max-width: 520px) {
+        .hero-rings {
+            gap: 0.55rem;
+        }
+        .ring-pill {
+            padding: 0.35rem 0.75rem 0.35rem 0.45rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mouse-icon::before { animation: none; }
     }
 </style>

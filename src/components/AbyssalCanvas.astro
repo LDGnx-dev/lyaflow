@@ -1,0 +1,287 @@
+---
+---
+<div class="abyssal-bg" aria-hidden="true">
+  <canvas id="abyssal-canvas"></canvas>
+</div>
+
+<script>
+  const canvas = document.getElementById('abyssal-canvas') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && ctx) {
+    let width = 0;
+    let height = 0;
+    let animFrameId = 0;
+    let tick = 0;
+    let isRunning = false;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const readTokens = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      return {
+        bgApp: styles.getPropertyValue('--bg').trim() || (isLight ? '#f6f4fb' : '#08070d'),
+        isLight
+      };
+    };
+
+    let tokens = readTokens();
+
+    const resize = () => {
+      const isMobile = window.innerWidth < 768;
+      const dpr = isMobile ? 0.9 : Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    class BioJelly {
+      x = 0; y = 0; size = 24; vy = 0; ay = 0; friction = 0.955;
+      propulsionCycle = 0.012; propulsionSpeed = 0.4; seed = 0; alphaCore = 0.7;
+      tentacles: { length: number }[] = [];
+
+      constructor() {
+        this.reset();
+        this.y = Math.random() * Math.max(height, 600);
+      }
+
+      reset() {
+        this.x = Math.random() * Math.max(width, 600);
+        this.y = Math.max(height, 600) + Math.random() * 140 + 40;
+        this.size = Math.random() * 28 + 15;
+        this.vy = 0;
+        this.ay = 0;
+        this.friction = 0.955;
+        this.propulsionCycle = Math.random() * 0.014 + 0.01;
+        this.propulsionSpeed = Math.random() * 0.48 + 0.32;
+        this.seed = Math.random() * 100;
+        this.alphaCore = Math.random() * 0.18 + 0.48;
+        this.tentacles = Array.from({ length: 5 }, () => ({
+          length: this.size * (Math.random() * 1.15 + 1.45)
+        }));
+      }
+
+      update(t: number) {
+        const pulseWave = Math.sin(t * this.propulsionCycle + this.seed);
+        if (pulseWave > 0.92 && this.vy > -0.1) this.ay = -this.propulsionSpeed;
+        this.vy += this.ay;
+        this.ay = 0;
+        this.vy *= this.friction;
+        this.y += this.vy - 0.05;
+        this.x += Math.sin(t * 0.008 + this.seed) * 0.16;
+        if (this.y < -this.size * 3) this.reset();
+      }
+
+      draw(t: number) {
+        const stretchY = Math.max(0.4, 1 - this.vy * 0.65);
+        const stretchX = Math.max(0.4, 1 + this.vy * 0.35);
+
+        ctx.save();
+        ctx.translate(this.x, this.y);
+
+        this.tentacles.forEach((ten, i) => {
+          ctx.beginPath();
+          ctx.strokeStyle =
+            i % 2 === 0
+              ? `rgba(168, 85, 247, ${this.alphaCore * 0.45})`
+              : `rgba(217, 70, 239, ${this.alphaCore * 0.42})`;
+          ctx.lineWidth = this.size > 24 ? 1.6 : 1.1;
+          const tX = (i - 2) * (this.size * 0.26) * stretchX;
+          ctx.moveTo(tX, 0);
+          const lag = this.vy * 10;
+          const waveX = Math.sin(t * 0.032 + this.seed + i) * (this.size * 0.24) * stretchX;
+          ctx.bezierCurveTo(
+            tX + waveX, this.size * 0.7 + lag,
+            tX - waveX, this.size * 1.4 + lag,
+            tX + waveX * 1.2, ten.length * stretchY + lag
+          );
+          ctx.stroke();
+        });
+
+        const grad = ctx.createRadialGradient(0, -this.size * 0.1, 2, 0, 0, this.size);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${this.alphaCore * 0.85})`);
+        grad.addColorStop(0.28, `rgba(217, 70, 239, ${this.alphaCore * 0.7})`);
+        grad.addColorStop(0.7, `rgba(168, 85, 247, ${this.alphaCore * 0.18})`);
+        grad.addColorStop(1, 'transparent');
+
+        ctx.beginPath();
+        ctx.fillStyle = grad;
+        ctx.ellipse(0, 0, this.size * stretchX, this.size * 0.65 * stretchY, 0, 0, Math.PI, true);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class AmbientFish {
+      x = 0; y = 0; length = 22; width = 8; speed = 0.5;
+      swimCycle = 0.06; seed = 0; alpha = 0.42; direction = 1;
+
+      constructor() {
+        this.reset();
+        this.x = Math.random() * Math.max(width, 600);
+      }
+
+      reset() {
+        const w = Math.max(width, 600);
+        const h = Math.max(height, 600);
+        this.direction = Math.random() > 0.5 ? 1 : -1;
+        this.x = this.direction === 1 ? -60 : w + 60;
+        this.y = Math.random() * (h * 0.85) + h * 0.05;
+        this.length = Math.random() * 24 + 15;
+        this.width = this.length * 0.34;
+        this.speed = (Math.random() * 0.55 + 0.32) * this.direction;
+        this.swimCycle = Math.random() * 0.08 + 0.05;
+        this.seed = Math.random() * 100;
+        this.alpha = Math.random() * 0.25 + 0.32;
+      }
+
+      update(t: number) {
+        this.x += this.speed;
+        this.y += Math.sin(t * 0.01 + this.seed) * 0.08;
+        if (this.direction === 1 && this.x > width + 60) this.reset();
+        if (this.direction === -1 && this.x < -60) this.reset();
+      }
+
+      draw(t: number) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        if (this.direction === 1) ctx.scale(-1, 1);
+
+        const tailWave = Math.sin(t * this.swimCycle + this.seed) * 5;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(14, 116, 144, ${this.alpha})`;
+        ctx.strokeStyle = `rgba(2, 132, 199, ${this.alpha * 0.7})`;
+        ctx.lineWidth = 0.9;
+
+        ctx.moveTo(-this.length * 0.5, 0);
+        ctx.bezierCurveTo(-this.length * 0.2, -this.width, this.length * 0.2, -this.width * 0.7, this.length * 0.4, -2);
+        ctx.lineTo(this.length * 0.6, -this.width + tailWave);
+        ctx.lineTo(this.length * 0.5, tailWave);
+        ctx.lineTo(this.length * 0.6, this.width + tailWave);
+        ctx.lineTo(this.length * 0.4, 2);
+        ctx.bezierCurveTo(this.length * 0.2, this.width * 0.7, -this.length * 0.2, this.width, -this.length * 0.5, 0);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    class AmbientParticle {
+      x = 0; y = 0; size = 1.5; speed = 0.08; seed = 0;
+
+      constructor() {
+        this.reset();
+        this.y = Math.random() * Math.max(height, 600);
+      }
+
+      reset() {
+        this.x = Math.random() * Math.max(width, 600);
+        this.y = Math.max(height, 600) + Math.random() * 50;
+        this.size = Math.random() * 2.2 + 0.8;
+        this.speed = Math.random() * 0.12 + 0.04;
+        this.seed = Math.random() * 100;
+      }
+
+      update(t: number) {
+        this.y -= this.speed;
+        this.x += Math.sin(t * 0.006 + this.seed) * 0.08;
+        if (this.y < -15) this.reset();
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.fillStyle = tokens.isLight
+          ? 'rgba(2, 132, 199, 0.26)'
+          : 'rgba(56, 189, 248, 0.22)';
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    resize();
+    const isMobile = window.innerWidth < 768;
+    const jellies = Array.from({ length: isMobile ? 4 : 6 }, () => new BioJelly());
+    const fishes = Array.from({ length: isMobile ? 6 : 9 }, () => new AmbientFish());
+    const swarm = Array.from({ length: isMobile ? 28 : 44 }, () => new AmbientParticle());
+
+    const renderFrame = (advance: boolean) => {
+      if (advance) tick++;
+      ctx.fillStyle = tokens.bgApp;
+      ctx.fillRect(0, 0, width, height);
+
+      swarm.forEach((p) => {
+        if (advance) p.update(tick);
+        p.draw();
+      });
+
+      if (tokens.isLight) {
+        fishes.forEach((f) => {
+          if (advance) f.update(tick);
+          f.draw(tick);
+        });
+      } else {
+        jellies.forEach((j) => {
+          if (advance) j.update(tick);
+          j.draw(tick);
+        });
+      }
+    };
+
+    const loop = () => {
+      if (!isRunning) return;
+      renderFrame(true);
+      animFrameId = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (prefersReduced) {
+        renderFrame(false);
+        return;
+      }
+      if (isRunning) return;
+      isRunning = true;
+      animFrameId = requestAnimationFrame(loop);
+    };
+
+    const stop = () => {
+      isRunning = false;
+      cancelAnimationFrame(animFrameId);
+    };
+
+    window.addEventListener('resize', () => {
+      resize();
+      if (prefersReduced) renderFrame(false);
+    });
+
+    window.addEventListener('lyaflow:themechange', () => {
+      tokens = readTokens();
+      if (prefersReduced || !isRunning) renderFrame(false);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    start();
+  }
+</script>
+
+<style>
+  .abyssal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .abyssal-bg canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

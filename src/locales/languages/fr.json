@@ -1,37 +1,164 @@
 {
   "landing": {
-    "sloganVerb": "COULE",
+    "sloganVerb": "AVANCE",
     "meta": {
-      "title": "Lyaflow | Système Caisse Rapide",
-      "description": "Système de point de vente rapide, intuitif et moderne."
+      "title": "Lyaflow | Point de Vente Offline-First",
+      "description": "Point de vente rapide et offline-first conçu pour évoluer d'un seul magasin à plusieurs succursales."
+    },
+    "slogan": {
+      "lead": "Lya",
+      "trail": "avec votre activité"
+    },
+    "rail": {
+      "hero": "Accueil",
+      "ecosystem": "Écosystème",
+      "modules": "Modules",
+      "arch": "Fiabilité",
+      "beta": "Bêta"
     },
     "nav": {
-      "features": "Fonctionnalités",
+      "ecosystem": "Écosystème",
+      "features": "Modules",
+      "architecture": "Architecture",
       "contact": "Contact",
       "login": "Connexion"
     },
     "hero": {
       "badge": "v1.0 Bêta",
-      "subtitle": "Point de vente intuitif et véloce conçu pour s'adapter au rythme réel de vos opérations.",
+      "subtitle": "Point de vente qui encaisse même sans internet, rapide en caisse et prêt à évoluer vers une ou plusieurs boutiques.",
+      "ring1Value": "Léger",
+      "ring1": "En caisse",
+      "ring2": "Hors ligne",
+      "ring3": "Encaissement",
       "cta": {
-        "primary": "Essayer la Démo",
-        "secondary": "En savoir plus"
+        "primary": "Explorer les modules",
+        "secondary": "Demander la bêta"
       }
     },
-    "features": {
-      "title": "Conçu pour le rythme de votre activité",
-      "card1": {
-        "title": "Ultra Rapide",
-        "desc": "Interactions fluides et encaisser instantané sans ralentissement."
+    "ecosystem": {
+      "badge": "Écosystème",
+      "title": "Un même cœur pour toute votre activité",
+      "subtitle": "Commencez par la caisse puis passez au pilotage multi-boutiques et à l'entrepôt central quand vous en avez besoin.",
+      "statusBeta": "En Bêta",
+      "statusRoadmap": "Architecture",
+      "explore": "Explorer",
+      "retail": {
+        "title": "Retail POS",
+        "desc": "Encaissements en quelques millisecondes avec raccourcis clavier, tickets 80 mm et IndexedDB local sans dépendre d'internet."
       },
-      "card2": {
-        "title": "Inventaire Clair",
-        "desc": "Contrôle des stocks et catalogue organisés de façon transparente."
+      "hub": {
+        "title": "Lyaflow Hub",
+        "desc": "Pilotage multi-boutiques, clôtures consolidées, marges par équipe et gestion des droits utilisateurs."
       },
-      "card3": {
-        "title": "Fiable",
-        "desc": "Architecture offline-first prêt à fonctionner à tout moment."
+      "cedis": {
+        "title": "CEDIS",
+        "desc": "Gestion d'entrepôt central, alertes de stock critique et transferts traçables vers chaque point de vente."
       }
+    },
+    "showcase": {
+      "title": "Explorez chaque suite de l'intérieur",
+      "modulesUnit": "modules",
+      "modulePrefix": "MODULE",
+      "sales": {
+        "title": "Ventes & Encaissement Rapide",
+        "desc": "Encaissez en un instant avec les raccourcis [F2], les paiements partiels et un catalogue rapide stocké dans IndexedDB.",
+        "pills": { "p1": "Raccourcis F2", "p2": "Paiements partiels", "p3": "Ticket 80 mm" }
+      },
+      "closure": {
+        "title": "Contrôle & Clôture de Caisse",
+        "desc": "Comptages transparents en temps réel avec rapprochement automatique espèces, fond de caisse et cartes.",
+        "pills": { "p1": "Clôtures Z/X", "p2": "Espèces & Carte", "p3": "Équilibrage auto" }
+      },
+      "history": {
+        "title": "Historique & Audit",
+        "desc": "Consultez tickets émis, annulations, retours et marges par shift prêts à être synchronisés.",
+        "pills": { "p1": "Traçabilité", "p2": "Retours", "p3": "Sync MongoDB" }
+      },
+      "inventory": {
+        "title": "Inventaire & Stock Critique",
+        "desc": "Catalogue étiqueté, suivi multi-boutiques des stocks et alertes avant toute rupture produit.",
+        "pills": { "p1": "Stock critique", "p2": "Multi-boutiques", "p3": "Étiquettes" }
+      },
+      "config": {
+        "title": "Identité & Mascottes Lya",
+        "desc": "Personnalisation de marque, des tickets et variantes vectorielles légères de la mascotte Lya.",
+        "pills": { "p1": "SVG inline", "p2": "Image de marque", "p3": "Multilingue" }
+      },
+      "hub": {
+        "branches": {
+          "title": "Tableau Multi-Boutiques",
+          "desc": "Vue consolidée des ventes actives, de l'état de synchronisation et des caisses par magasin.",
+          "pills": { "p1": "Temps réel", "p2": "État réseau", "p3": "KPI" }
+        },
+        "reports": {
+          "title": "Clôtures Consolidées & Marges",
+          "desc": "Comparatif des fins de shift, marges brutes et pertes dans une seule vue de direction.",
+          "pills": { "p1": "Rapports Z", "p2": "Marges", "p3": "Export" }
+        },
+        "roles": {
+          "title": "Rôles & Audit du Personnel",
+          "desc": "Contrôle granulaire des autorisations pour retours, annulations et ouvertures de caisse.",
+          "pills": { "p1": "RBAC", "p2": "Journal", "p3": "Multi-tenant" }
+        }
+      },
+      "cedis": {
+        "stock": {
+          "title": "Entrepôt Central",
+          "desc": "Réception fournisseurs, entrées par lot et disponibilité globale avant distribution.",
+          "pills": { "p1": "Lots", "p2": "Fournisseurs", "p3": "Stocks" }
+        },
+        "alerts": {
+          "title": "Alertes de Stock Critique",
+          "desc": "Détection anticipée des ruptures par boutique pour réapprovisionner sans freiner les ventes.",
+          "pills": { "p1": "Seuils min.", "p2": "Priorité", "p3": "Alertes" }
+        },
+        "transfers": {
+          "title": "Transferts Traçables",
+          "desc": "Ordres d'expédition entre entrepôt et boutiques avec confirmation de réception et numéro unique.",
+          "pills": { "p1": "Références", "p2": "En transit", "p3": "Rapprochement" }
+        }
+      }
+    },
+    "arch": {
+      "badge": "Fiabilité & Vitesse",
+      "title": "Conçu pour ne jamais stopper vos ventes",
+      "subtitle": "Fonctionne avec légèreté sur des ordinateurs simples et continue d'encaisser même sans internet.",
+      "m1": {
+        "num": "Léger",
+        "title": "Matériel modeste",
+        "desc": "Tourne fluidement sur des PC de caisse basiques sans matériel coûteux ni surcharge mémoire."
+      },
+      "m2": {
+        "title": "Encaissez hors ligne",
+        "desc": "Enregistrez ventes et tickets même si le Wi-Fi coupe ; tout reste sauvegardé sur la caisse."
+      },
+      "m3": {
+        "title": "Encaissement instantané",
+        "desc": "Réponse immédiate au paiement et transitions rapides pour éviter les files d'attente."
+      },
+      "n1Tag": "EN CAISSE",
+      "n1Title": "Sauvegarde locale",
+      "n1": "Ventes en sécurité sans réseau",
+      "n2Tag": "À LA RECONNEXION",
+      "n2Title": "Envoi automatique",
+      "n2": "Ordonné et sans doublons",
+      "n3Tag": "DANS LE CLOUD",
+      "n3Title": "Sauvegarde multi-boutiques",
+      "n3": "Toutes vos boutiques à jour"
+    },
+    "contact": {
+      "badge": "Accès Bêta",
+      "title": "Prêt à fluidifier votre activité ?",
+      "subtitle": "Contactez-nous pour demander un accès anticipé à la bêta ou planifier une démonstration.",
+      "emailLabel": "E-mail direct",
+      "cta": "Envoyer",
+      "copy": "Copier",
+      "copied": "Copié",
+      "waHint": "Support automatisé",
+      "waActive": "Assistant en ligne",
+      "waCta": "Ouvrir WhatsApp",
+      "soon": "Bientôt disponible",
+      "backTop": "Retour en haut"
     },
     "footer": {
       "rights": "Tous droits réservés."
